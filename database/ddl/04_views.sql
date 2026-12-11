@@ -27,20 +27,23 @@ SELECT
     r.reg_id,
     r.reg_date,
     r.reg_status,
-    v.val_amount         AS latest_valuation,
-    v.val_date           AS valuation_date,
-    v.assessed_by
+    lv.val_amount        AS latest_valuation,
+    lv.val_date          AS valuation_date,
+    lv.assessed_by
 FROM parcel p
 JOIN owner o        ON p.owner_id    = o.owner_id
 JOIN location l     ON p.location_id = l.location_id
 LEFT JOIN registration r ON p.parcel_id = r.parcel_id
     AND r.reg_status = 'ACTIVE'
-LEFT JOIN valuation v ON p.parcel_id = v.parcel_id
-    AND v.val_date = (
-        SELECT MAX(val_date)
-        FROM valuation v2
-        WHERE v2.parcel_id = p.parcel_id
-    );
+LEFT JOIN (
+    SELECT v.parcel_id, v.val_amount, v.val_date, v.assessed_by
+    FROM valuation v
+    JOIN (
+        SELECT parcel_id, MAX(val_date) AS max_date
+        FROM valuation
+        GROUP BY parcel_id
+    ) mv ON v.parcel_id = mv.parcel_id AND v.val_date = mv.max_date
+) lv ON p.parcel_id = lv.parcel_id;
 
 -- Query the view
 SELECT * FROM vw_parcel_full_details
@@ -99,17 +102,20 @@ SELECT
     l.cell,
     r.reg_date,
     r.reg_status,
-    v.val_amount    AS current_valuation
+    lv.val_amount   AS current_valuation
 FROM registration r
 JOIN parcel p       ON r.parcel_id   = p.parcel_id
 JOIN owner o        ON r.owner_id    = o.owner_id
 JOIN location l     ON p.location_id = l.location_id
-LEFT JOIN valuation v ON p.parcel_id = v.parcel_id
-    AND v.val_date = (
-        SELECT MAX(val_date)
-        FROM valuation v2
-        WHERE v2.parcel_id = p.parcel_id
-    )
+LEFT JOIN (
+    SELECT v.parcel_id, v.val_amount, v.val_date
+    FROM valuation v
+    JOIN (
+        SELECT parcel_id, MAX(val_date) AS max_date
+        FROM valuation
+        GROUP BY parcel_id
+    ) mv ON v.parcel_id = mv.parcel_id AND v.val_date = mv.max_date
+) lv ON p.parcel_id = lv.parcel_id
 WHERE r.reg_status = 'ACTIVE'
 WITH READ ONLY;
 

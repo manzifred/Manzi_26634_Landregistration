@@ -29,7 +29,7 @@ CREATE TABLE owner (
     -- Constraints
     CONSTRAINT pk_owner         PRIMARY KEY (owner_id),
     CONSTRAINT uq_owner_nid     UNIQUE (national_id),
-    CONSTRAINT ck_owner_dob     CHECK (dob < SYSDATE),
+    CONSTRAINT ck_owner_dob     CHECK (dob < DATE '2026-12-31'),
     CONSTRAINT ck_owner_id      CHECK (owner_id LIKE 'O%')
 )
 TABLESPACE landregistration_data;
@@ -99,7 +99,7 @@ CREATE TABLE registration (
                                         REFERENCES owner(owner_id),
     CONSTRAINT ck_registration_status   CHECK (reg_status IN (
                                             'ACTIVE','PENDING','INACTIVE')),
-    CONSTRAINT ck_registration_date     CHECK (reg_date <= SYSDATE),
+    CONSTRAINT ck_registration_date     CHECK (reg_date <= DATE '2026-12-31'),
     CONSTRAINT ck_registration_id       CHECK (reg_id LIKE 'R%')
 )
 TABLESPACE landregistration_data;
@@ -122,7 +122,7 @@ CREATE TABLE valuation (
                                     REFERENCES parcel(parcel_id)
                                     ON DELETE CASCADE,
     CONSTRAINT ck_valuation_amount  CHECK (val_amount > 0),
-    CONSTRAINT ck_valuation_date    CHECK (val_date <= SYSDATE),
+    CONSTRAINT ck_valuation_date    CHECK (val_date <= DATE '2026-12-31'),
     CONSTRAINT ck_valuation_id      CHECK (val_id LIKE 'V%')
 )
 TABLESPACE landregistration_data;
@@ -153,7 +153,7 @@ CREATE TABLE transfer (
                                             'Sale','Inheritance',
                                             'Donation','Court Order')),
     CONSTRAINT ck_transfer_owners       CHECK (from_owner_id != to_owner_id),
-    CONSTRAINT ck_transfer_date         CHECK (transfer_date <= SYSDATE),
+    CONSTRAINT ck_transfer_date         CHECK (transfer_date <= DATE '2026-12-31'),
     CONSTRAINT ck_transfer_id           CHECK (transfer_id LIKE 'T%')
 )
 TABLESPACE landregistration_data;
