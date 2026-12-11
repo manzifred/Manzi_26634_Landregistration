@@ -1,21 +1,22 @@
--- =============================================================================
--- Script   : 06_clean.sql
--- Project  : Land Registration System
--- Student  : Manzi Fred
--- ID       : 26634
--- Group    : A
--- Purpose  : Clean staging data — trim, convert types, fix values
--- Run as   : fred_admin connected to man_26634_fred_landregistration_db
--- =============================================================================
+-- ============================================================
+-- Script  : 06_clean.sql
+-- Student : Manzi Fred
+-- ID      : 26634
+-- Group   : A
+-- Project : Land Registration System
+-- Purpose : Clean the staging table before loading production
+--           tables. Each step records how many rows it changed.
+-- Connect : fred_admin @ man_26634_fred_landregistration_db
+-- ============================================================
 
--- =============================================================================
--- STEP 1: Add a cleaned flag column
--- =============================================================================
+-- ============================================================
+-- STEP 1: Add a flag column so we can track clean rows later
+-- ============================================================
 ALTER TABLE stg_land_records ADD (is_clean VARCHAR2(1) DEFAULT 'N');
 
--- =============================================================================
--- STEP 2: Trim all text fields (remove leading/trailing spaces)
--- =============================================================================
+-- ============================================================
+-- STEP 2: Trim leading/trailing spaces from all text columns
+-- ============================================================
 UPDATE stg_land_records SET
     parcel_id           = TRIM(parcel_id),
     owner_name          = TRIM(owner_name),
@@ -38,44 +39,49 @@ UPDATE stg_land_records SET
 
 SELECT 'Trimmed: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
 
--- =============================================================================
--- STEP 3: Fix capitalisation inconsistencies in district
--- =============================================================================
+-- ============================================================
+-- STEP 3: Standardise district capitalisation (title case)
+-- Some rows have GASABO, gasabo, etc. — INITCAP fixes them all.
+-- ============================================================
 UPDATE stg_land_records
 SET district = INITCAP(LOWER(district))
 WHERE district != INITCAP(LOWER(district));
 
 SELECT 'District capitalisation fixed: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
 
--- =============================================================================
+-- ============================================================
 -- STEP 4: Fix land_type capitalisation
--- =============================================================================
+-- Raw data sometimes has RESIDENTIAL or residential instead of
+-- Residential. INITCAP brings everything to the right format.
+-- ============================================================
 UPDATE stg_land_records
 SET land_type = INITCAP(LOWER(land_type))
 WHERE land_type NOT IN ('Residential','Agricultural','Commercial','Industrial');
 
 SELECT 'Land type fixed: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
 
--- =============================================================================
--- STEP 5: Fix reg_status — standardise to uppercase
--- =============================================================================
+-- ============================================================
+-- STEP 5: Standardise reg_status to uppercase
+-- The CHECK constraint expects ACTIVE, PENDING or INACTIVE.
+-- ============================================================
 UPDATE stg_land_records
 SET reg_status = UPPER(TRIM(reg_status));
 
 SELECT 'Status standardised: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
 
--- =============================================================================
--- STEP 6: Remove commas from val_amount (e.g. 12,000,000 → 12000000)
--- =============================================================================
+-- ============================================================
+-- STEP 6: Remove thousands-separator commas from val_amount
+-- e.g. 12,000,000 becomes 12000000 so TO_NUMBER works later.
+-- ============================================================
 UPDATE stg_land_records
 SET val_amount = REPLACE(val_amount, ',', '')
 WHERE val_amount LIKE '%,%';
 
-SELECT 'Val amount commas removed: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
+SELECT 'Commas removed from val_amount: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
 
--- =============================================================================
--- STEP 7: Set empty transfer fields to NULL
--- =============================================================================
+-- ============================================================
+-- STEP 7: Set transfer fields to NULL where no transfer exists
+-- ============================================================
 UPDATE stg_land_records
 SET transfer_date   = NULL,
     prev_owner      = NULL,
@@ -84,17 +90,18 @@ WHERE TRIM(transfer_date) IS NULL OR TRIM(transfer_date) = '';
 
 SELECT 'Transfer nulls set: ' || SQL%ROWCOUNT || ' rows' AS step_result FROM dual;
 
--- =============================================================================
--- STEP 8: Set empty dispute fields to NULL
--- =============================================================================
+-- ============================================================
+-- STEP 8: Null out dispute description where no dispute raised
+-- ============================================================
 UPDATE stg_land_records
 SET dispute_description = NULL
-WHERE dispute_status = 'None' OR TRIM(dispute_description) IS NULL
+WHERE dispute_status = 'None'
+   OR TRIM(dispute_description) IS NULL
    OR TRIM(dispute_description) = '';
 
--- =============================================================================
--- STEP 9: Remove duplicate parcel_id rows (keep first occurrence)
--- =============================================================================
+-- ============================================================
+-- STEP 9: Remove duplicate parcel_id rows, keep first occurrence
+-- ============================================================
 DELETE FROM stg_land_records
 WHERE ROWID NOT IN (
     SELECT MIN(ROWID)
@@ -104,25 +111,22 @@ WHERE ROWID NOT IN (
 
 SELECT 'Duplicates removed: ' || SQL%ROWCOUNT || ' rows deleted' AS step_result FROM dual;
 
--- =============================================================================
--- STEP 10: Mark all rows as clean
--- =============================================================================
+-- ============================================================
+-- STEP 10: Mark all remaining rows as clean
+-- ============================================================
 UPDATE stg_land_records SET is_clean = 'Y';
 COMMIT;
 
--- =============================================================================
--- STEP 11: Final quality check
--- =============================================================================
+-- ============================================================
+-- STEP 11: Quality summary after cleaning
+-- ============================================================
 SELECT
-    COUNT(*)                                            AS total_clean_rows,
-    COUNT(DISTINCT parcel_id)                           AS unique_parcels,
-    COUNT(DISTINCT national_id)                         AS unique_owners,
-    COUNT(DISTINCT district)                            AS districts,
-    SUM(CASE WHEN transfer_date IS NOT NULL THEN 1 ELSE 0 END) AS with_transfer,
-    SUM(CASE WHEN dispute_status NOT IN ('None','') THEN 1 ELSE 0 END) AS with_dispute
+    COUNT(*)                                                        AS total_clean_rows,
+    COUNT(DISTINCT parcel_id)                                       AS unique_parcels,
+    COUNT(DISTINCT national_id)                                     AS unique_owners,
+    COUNT(DISTINCT district)                                        AS districts,
+    SUM(CASE WHEN transfer_date IS NOT NULL THEN 1 ELSE 0 END)      AS rows_with_transfer,
+    SUM(CASE WHEN dispute_status NOT IN ('None','')
+              AND dispute_status IS NOT NULL THEN 1 ELSE 0 END)     AS rows_with_dispute
 FROM stg_land_records
 WHERE is_clean = 'Y';
-
--- =============================================================================
--- END OF SCRIPT
--- =============================================================================

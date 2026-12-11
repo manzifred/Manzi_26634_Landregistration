@@ -1,102 +1,94 @@
 # Land Registration System
 
-## Student Information
-- **Name:** Manzi Fred
-- **Student ID:** 26634
-- **Course:** INSY 8311 – Database Development with PL/SQL
-- **Instructor:** Eric Maniraguha
-- **Academic Year:** 2026–2027 (Semester I)
-- **GitHub Repository:** https://github.com/manzifred/Manzi_26634_Landregistration
+**Student:** Manzi Fred  
+**ID:** 26634  
+**Course:** INSY 8311 – Database Development with PL/SQL  
+**Instructor:** Eric Maniraguha  
+**Academic Year:** 2026–2027 (Semester I)  
+**Repository:** https://github.com/manzifred/Manzi_26634_Landregistration
 
 ---
 
 ## Problem Statement
 
-Land registration in Rwanda and many developing countries still relies heavily on paper-based or
-fragmented digital records. This leads to land disputes, fraudulent transfers, duplicate registrations,
-and slow processing times. Citizens, government officials, and surveyors lack a centralised,
-reliable, and auditable system to register, transfer, and query land ownership records. The absence
-of a structured database causes delays, corruption, and loss of public trust in land governance.
+Land registration in Rwanda still relies heavily on paper records and fragmented digital systems. The result is land disputes, fraudulent transfers, duplicate registrations, and slow processing. Citizens, government officers and surveyors have no single reliable place to register, transfer or query land ownership records. The lack of a structured database causes delays, corruption risks and loss of public trust in land governance.
 
 ---
 
 ## Proposed Solution
 
-A relational Oracle database with PL/SQL automation that manages land parcels, owners,
-registrations, transfers, valuations, and disputes. The system enforces business rules through
-triggers and procedures, maintains a full audit trail of every change, and exposes land data through
-an interactive analytics dashboard built in Oracle APEX.
+A relational Oracle database managed with PL/SQL that covers land parcels, owners, registrations, transfers, valuations and disputes. Business rules are enforced through triggers and stored procedures. Every change to critical data is captured in an audit log. Land officers interact with the data through an Oracle APEX dashboard.
 
 ---
 
 ## Objectives
 
-**Main Objective:**
-To design and implement a robust Oracle PL/SQL database system that digitalises land registration,
-ownership transfer, and dispute management in Rwanda.
+**Main objective:**  
+Design and implement an Oracle PL/SQL database that digitalises land registration, ownership transfer and dispute management in Rwanda.
 
-**Specific Objectives:**
-1. Model and store land parcel records including location, size, type, and valuation.
-2. Track ownership history and automate transfer procedures using PL/SQL stored procedures.
-3. Enforce registration rules and prevent illegal transfers through database triggers.
-4. Maintain a complete audit log of all INSERT, UPDATE, and DELETE operations on critical tables.
-5. Provide an interactive Oracle APEX dashboard for land officers to query and visualise land data.
+**Specific objectives:**
+1. Store land parcel records with location, size, type and valuation.
+2. Track ownership history and automate transfer procedures using stored procedures.
+3. Block illegal registrations and transfers through database triggers.
+4. Maintain a complete audit log of every INSERT, UPDATE and DELETE on the main tables.
+5. Provide an Oracle APEX dashboard for land officers to query and visualise land data.
 
 ---
 
 ## Data Source
 
-- **Dataset:** Rwanda Land Registration Records (synthetic/anonymised dataset based on RNRA structure)
-- **Source:** Collected and anonymised based on Rwanda Natural Resources Authority (RNRA) public data and Kaggle land datasets
-- **Format:** CSV
-- **Size:** 500+ records
-- **Licence:** Educational use
-- **Location in repo:** `data/raw/`
+| Item | Detail |
+|------|--------|
+| Dataset | Rwanda Land Registration Records (synthetic/anonymised, based on RNRA structure) |
+| Source | Anonymised from Rwanda Natural Resources Authority public data and Kaggle land datasets |
+| Format | CSV |
+| Size | 500+ records |
+| Licence | Educational use |
+| Location | `data/raw/land_records.csv` |
 
 ---
 
 ## Innovation
 
-**Option chosen:** User Interface + Analytics Dashboard
-**Tool:** Oracle APEX
+**Option chosen:** User Interface + Analytics Dashboard using Oracle APEX.
 
-An Oracle APEX application connected to the Oracle database allows land registration officers to:
-- Register new land parcels through a form that calls the `register_parcel` PL/SQL procedure
-- View ownership history and transfer records
-- See a live dashboard of land registrations by district, land type, and registration status
-- Monitor audit logs for suspicious activity
+The APEX application connects directly to the Oracle database and allows land officers to:
+- Register new parcels through a form that calls the `register_parcel` procedure.
+- View ownership history and transfer records.
+- See a live dashboard of registrations grouped by district, land type and status.
+- Monitor the audit log for unusual activity.
 
-Business rules (duplicate checks, transfer validations, ownership conflicts) remain entirely in
-PL/SQL. APEX only displays and inputs data.
+All business logic (duplicate checks, transfer validations, ownership conflicts) stays in PL/SQL. APEX handles display and data entry only.
 
 ---
 
-## Planned Tables
+## Tables
 
 | Table | Description |
 |-------|-------------|
-| `OWNER` | Land owners (persons or organisations) |
-| `PARCEL` | Land parcels with location, size, type |
-| `REGISTRATION` | Official registration records per parcel |
-| `TRANSFER` | Ownership transfer history |
-| `VALUATION` | Parcel valuations over time |
-| `DISPUTE` | Disputes raised against parcels |
-| `AUDIT_LOG` | Audit trail for all critical changes |
+| OWNER | Land owners — persons or organisations |
+| LOCATION | Administrative addresses (district, sector, cell) |
+| PARCEL | Land parcels with size, type and current owner |
+| REGISTRATION | Official registration events per parcel |
+| TRANSFER | Ownership transfer history |
+| VALUATION | Parcel valuations over time |
+| DISPUTE | Disputes raised against parcels |
+| AUDIT_LOG | Append-only log of all changes to main tables |
 
 ---
 
-## Planned PL/SQL Features
+## PL/SQL Features
 
 | Feature | Purpose |
 |---------|---------|
-| Procedure `register_parcel` | Registers a new land parcel and creates the initial ownership record |
-| Procedure `transfer_ownership` | Transfers a parcel from one owner to another with validation |
-| Function `get_parcel_value` | Returns the latest valuation of a given parcel |
-| Function `owner_parcel_count` | Returns the number of parcels owned by a specific owner |
+| Procedure `register_parcel` | Registers a new parcel and creates the first ownership record |
+| Procedure `transfer_ownership` | Transfers a parcel between owners with validation |
+| Function `get_parcel_value` | Returns the latest assessed value for a given parcel |
+| Function `owner_parcel_count` | Returns the number of parcels held by a specific owner |
 | Cursor | Loops through all disputed parcels and flags them for review |
 | Package `land_pkg` | Groups all land management procedures and functions |
-| Trigger `trg_prevent_double_registration` | Blocks registration of a parcel that already has an active registration |
-| Trigger `trg_audit_transfer` | Logs every ownership transfer to the AUDIT_LOG table |
+| Trigger `trg_prevent_double_registration` | Blocks a second ACTIVE registration for a parcel |
+| Trigger `trg_audit_transfer` | Writes every ownership transfer to AUDIT_LOG |
 | Exception handling | Custom exceptions for invalid parcel size, duplicate ID, underage owner |
 
 ---
@@ -105,40 +97,50 @@ PL/SQL. APEX only displays and inputs data.
 
 ```
 Manzi_26634_Landregistration/
-│
 ├── README.md
 ├── data/
-│   └── raw/                        # Raw dataset (CSV, never edited)
-│
+│   └── raw/
+│       └── land_records.csv
 ├── docs/
-│   ├── research/
-│   │   └── research_log.md         # 6+ sources
-│   ├── proposal/
-│   │   └── proposal.md             # 2-page project proposal
+│   ├── design/
+│   │   ├── erd.png
+│   │   ├── data_dictionary.md
+│   │   └── normalization.md
 │   ├── business_process/
 │   │   ├── business_process_diagram.pdf
-│   │   └── business_process_explanation.pdf
-│   ├── design/
-│   │   ├── normalization.md
-│   │   ├── erd.png
-│   │   └── data_dictionary.md
-│   └── presentation/
-│       └── presentation.pdf        # 10-12 slide presentation
-│
+│   │   └── business_process_explanation.md
+│   ├── proposal/
+│   │   └── proposal.md
+│   └── research/
+│       └── research_log.md
+├── database/
+│   ├── setup/
+│   │   ├── 01_create_pdb.sql
+│   │   ├── 02_create_user.sql
+│   │   ├── 03_tablespaces.sql
+│   │   ├── 04_archive_log.sql
+│   │   └── 05_verify.sql
+│   ├── ddl/
+│   │   ├── 01_create_tables.sql
+│   │   ├── 02_constraints.sql
+│   │   ├── 03_indexes.sql
+│   │   └── 04_views.sql
+│   ├── dml/
+│   │   ├── 05_staging_load.sql
+│   │   ├── 06_clean.sql
+│   │   └── 07_load_tables.sql
+│   └── tests/
+│       ├── 08_constraint_tests.sql
+│       ├── 09_cascade_tests.sql
+│       └── 10_validation.sql
 ├── sql/
-│   ├── create_pdb.sql
-│   ├── create_tables.sql
-│   ├── load_data.sql
 │   ├── procedures.sql
 │   ├── functions.sql
 │   ├── cursors.sql
 │   ├── packages.sql
-│   ├── triggers.sql
-│   └── audit.sql
-│
+│   └── triggers.sql
 └── innovation/
-    ├── README.md                   # How to run the APEX app
-    └── screenshots/
+    └── README.md
 ```
 
 ---

@@ -1,23 +1,27 @@
--- =============================================================================
--- Script   : 01_create_tables.sql
--- Project  : Land Registration System
--- Student  : Manzi Fred
--- ID       : 26634
--- Group    : A
--- Purpose  : Create all tables in 3NF with proper constraints and tablespaces
--- Run as   : fred_admin connected to man_26634_fred_landregistration_db
--- Order    : Parent tables first, then child tables
--- =============================================================================
+-- ============================================================
+-- Script  : 01_create_tables.sql
+-- Student : Manzi Fred
+-- ID      : 26634
+-- Group   : A
+-- Project : Land Registration System
+-- Purpose : Create all tables in the data tablespace.
+--           Parent tables are created before child tables
+--           to satisfy foreign key dependencies.
+-- Connect : fred_admin @ man_26634_fred_landregistration_db
+-- ============================================================
 
--- Confirm connection
 SHOW USER;
 SHOW CON_NAME;
 
--- =============================================================================
--- TABLE 1: OWNER (Parent — no FK dependencies)
--- Purpose: Stores land owners. One owner can own many parcels.
--- 3NF: All columns depend only on owner_id. No transitive dependencies.
--- =============================================================================
+-- ============================================================
+-- TABLE 1: OWNER
+-- Stores every person or organisation that owns a land parcel.
+-- An owner can hold many parcels over time.
+-- 3NF: every column depends only on owner_id.
+--      No transitive dependencies exist here.
+-- PK : surrogate VARCHAR2 key with format O001, O002 ...
+-- UQ : national_id — two different owners cannot share one ID.
+-- ============================================================
 CREATE TABLE owner (
     owner_id        VARCHAR2(10)    NOT NULL,
     full_name       VARCHAR2(100)   NOT NULL,
@@ -26,7 +30,6 @@ CREATE TABLE owner (
     phone           VARCHAR2(20),
     email           VARCHAR2(100),
     created_date    DATE            DEFAULT SYSDATE NOT NULL,
-    -- Constraints
     CONSTRAINT pk_owner         PRIMARY KEY (owner_id),
     CONSTRAINT uq_owner_nid     UNIQUE (national_id),
     CONSTRAINT ck_owner_dob     CHECK (dob < DATE '2026-12-31'),
@@ -34,28 +37,34 @@ CREATE TABLE owner (
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 2: LOCATION (Parent — no FK dependencies)
--- Purpose: Stores administrative location details.
--- 3NF: Removed transitive dependency cell->sector->district from PARCEL.
--- =============================================================================
+-- ============================================================
+-- TABLE 2: LOCATION
+-- Stores the administrative address hierarchy used in Rwanda:
+-- district > sector > cell.
+-- Extracted from PARCEL to remove the transitive dependency
+-- cell -> sector -> district that existed in the raw CSV.
+-- PK  : surrogate key L001, L002 ...
+-- UQ  : (district, sector, cell) combo must be unique.
+-- ============================================================
 CREATE TABLE location (
     location_id     VARCHAR2(10)    NOT NULL,
     district        VARCHAR2(50)    NOT NULL,
     sector          VARCHAR2(50)    NOT NULL,
     cell            VARCHAR2(50)    NOT NULL,
-    -- Constraints
     CONSTRAINT pk_location          PRIMARY KEY (location_id),
     CONSTRAINT uq_location_combo    UNIQUE (district, sector, cell),
     CONSTRAINT ck_location_id       CHECK (location_id LIKE 'L%')
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 3: PARCEL (Child of OWNER and LOCATION)
--- Purpose: Stores physical attributes of each land parcel.
--- 3NF: Only parcel attributes here. Owner and location details are in their own tables.
--- =============================================================================
+-- ============================================================
+-- TABLE 3: PARCEL
+-- The central table. Stores the physical attributes of each
+-- land parcel. Owner and location details live in their own
+-- tables; only their IDs appear here as foreign keys.
+-- 3NF: land_type and size_m2 describe the parcel directly.
+--      No non-key column depends on another non-key column.
+-- ============================================================
 CREATE TABLE parcel (
     parcel_id       VARCHAR2(10)    NOT NULL,
     owner_id        VARCHAR2(10)    NOT NULL,
@@ -63,7 +72,6 @@ CREATE TABLE parcel (
     land_type       VARCHAR2(20)    NOT NULL,
     size_m2         NUMBER(10,2)    NOT NULL,
     created_date    DATE            DEFAULT SYSDATE NOT NULL,
-    -- Constraints
     CONSTRAINT pk_parcel            PRIMARY KEY (parcel_id),
     CONSTRAINT fk_parcel_owner      FOREIGN KEY (owner_id)
                                     REFERENCES owner(owner_id),
@@ -77,12 +85,15 @@ CREATE TABLE parcel (
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 4: REGISTRATION (Child of PARCEL and OWNER)
--- Purpose: Stores official registration records. Separated from PARCEL
---          because reg_date/status describe an event, not the parcel itself.
--- 3NF: Transitive dependency removed — reg event != parcel attributes.
--- =============================================================================
+-- ============================================================
+-- TABLE 4: REGISTRATION
+-- Tracks the official registration event for each parcel.
+-- Kept separate from PARCEL because reg_date and reg_status
+-- describe an event (the act of registering), not a physical
+-- attribute of the land itself.
+-- A parcel can be deregistered and re-registered, so multiple
+-- rows per parcel are possible; only one can be ACTIVE.
+-- ============================================================
 CREATE TABLE registration (
     reg_id          VARCHAR2(10)    NOT NULL,
     parcel_id       VARCHAR2(10)    NOT NULL,
@@ -90,7 +101,6 @@ CREATE TABLE registration (
     reg_date        DATE            NOT NULL,
     reg_status      VARCHAR2(10)    NOT NULL,
     created_date    DATE            DEFAULT SYSDATE NOT NULL,
-    -- Constraints
     CONSTRAINT pk_registration          PRIMARY KEY (reg_id),
     CONSTRAINT fk_registration_parcel   FOREIGN KEY (parcel_id)
                                         REFERENCES parcel(parcel_id)
@@ -104,11 +114,13 @@ CREATE TABLE registration (
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 5: VALUATION (Child of PARCEL)
--- Purpose: Stores parcel valuations over time.
---          Separated from PARCEL — a parcel can have many valuations.
--- =============================================================================
+-- ============================================================
+-- TABLE 5: VALUATION
+-- A parcel gets revalued over time, so storing a single value
+-- on PARCEL would lose history. Each row is one assessment.
+-- val_amount > 0 is enforced because a negative or zero land
+-- value makes no sense in this context.
+-- ============================================================
 CREATE TABLE valuation (
     val_id          VARCHAR2(10)    NOT NULL,
     parcel_id       VARCHAR2(10)    NOT NULL,
@@ -116,7 +128,6 @@ CREATE TABLE valuation (
     val_amount      NUMBER(15,2)    NOT NULL,
     assessed_by     VARCHAR2(50)    NOT NULL,
     created_date    DATE            DEFAULT SYSDATE NOT NULL,
-    -- Constraints
     CONSTRAINT pk_valuation         PRIMARY KEY (val_id),
     CONSTRAINT fk_valuation_parcel  FOREIGN KEY (parcel_id)
                                     REFERENCES parcel(parcel_id)
@@ -127,11 +138,13 @@ CREATE TABLE valuation (
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 6: TRANSFER (Child of PARCEL and OWNER x2)
--- Purpose: Records ownership transfer history.
---          from_owner_id and to_owner_id both FK to OWNER.
--- =============================================================================
+-- ============================================================
+-- TABLE 6: TRANSFER
+-- Records every ownership change for a parcel. Two FK columns
+-- point to OWNER: from_owner_id (seller/donor) and to_owner_id
+-- (buyer/recipient). The check on from != to prevents a person
+-- from transferring land to themselves.
+-- ============================================================
 CREATE TABLE transfer (
     transfer_id     VARCHAR2(10)    NOT NULL,
     parcel_id       VARCHAR2(10)    NOT NULL,
@@ -140,7 +153,6 @@ CREATE TABLE transfer (
     transfer_date   DATE            NOT NULL,
     transfer_reason VARCHAR2(20)    NOT NULL,
     created_date    DATE            DEFAULT SYSDATE NOT NULL,
-    -- Constraints
     CONSTRAINT pk_transfer              PRIMARY KEY (transfer_id),
     CONSTRAINT fk_transfer_parcel       FOREIGN KEY (parcel_id)
                                         REFERENCES parcel(parcel_id)
@@ -158,11 +170,14 @@ CREATE TABLE transfer (
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 7: DISPUTE (Child of PARCEL and OWNER)
--- Purpose: Records disputes raised against parcels.
---          ON DELETE SET NULL on owner — disputes stay even if owner removed.
--- =============================================================================
+-- ============================================================
+-- TABLE 7: DISPUTE
+-- Records boundary or ownership disputes raised against a parcel.
+-- raised_by_owner_id uses ON DELETE SET NULL so that if the
+-- owner who raised the dispute is later removed, the dispute
+-- record stays (we still need the history of the parcel itself).
+-- resolved_date must be >= raised_date if it is not NULL.
+-- ============================================================
 CREATE TABLE dispute (
     dispute_id          VARCHAR2(10)    NOT NULL,
     parcel_id           VARCHAR2(10)    NOT NULL,
@@ -172,7 +187,6 @@ CREATE TABLE dispute (
     raised_date         DATE            NOT NULL,
     resolved_date       DATE,
     created_date        DATE            DEFAULT SYSDATE NOT NULL,
-    -- Constraints
     CONSTRAINT pk_dispute               PRIMARY KEY (dispute_id),
     CONSTRAINT fk_dispute_parcel        FOREIGN KEY (parcel_id)
                                         REFERENCES parcel(parcel_id)
@@ -189,11 +203,15 @@ CREATE TABLE dispute (
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- TABLE 8: AUDIT_LOG (Standalone — populated only by triggers)
--- Purpose: Tamper-evident log of all critical changes.
---          No FK — log entries must survive even if referenced rows are deleted.
--- =============================================================================
+-- ============================================================
+-- TABLE 8: AUDIT_LOG
+-- Written to only by triggers. Keeps a record of every INSERT,
+-- UPDATE and DELETE on the main tables.
+-- No FK columns here on purpose: log entries must survive even
+-- if the rows they describe are later deleted.
+-- log_id uses GENERATED ALWAYS AS IDENTITY so it never needs
+-- to be supplied manually and can never be reused.
+-- ============================================================
 CREATE TABLE audit_log (
     log_id          NUMBER          GENERATED ALWAYS AS IDENTITY NOT NULL,
     table_name      VARCHAR2(50)    NOT NULL,
@@ -203,20 +221,13 @@ CREATE TABLE audit_log (
     record_id       VARCHAR2(50),
     old_value       VARCHAR2(4000),
     new_value       VARCHAR2(4000),
-    -- Constraints
     CONSTRAINT pk_audit_log         PRIMARY KEY (log_id),
     CONSTRAINT ck_audit_operation   CHECK (operation IN (
                                         'INSERT','UPDATE','DELETE'))
 )
 TABLESPACE landregistration_data;
 
--- =============================================================================
--- Verify all tables created
--- =============================================================================
-SELECT table_name, tablespace_name, num_rows
+-- Confirm tables were created
+SELECT table_name, tablespace_name
 FROM user_tables
 ORDER BY table_name;
-
--- =============================================================================
--- END OF SCRIPT
--- =============================================================================

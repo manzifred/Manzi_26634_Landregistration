@@ -1,18 +1,21 @@
--- =============================================================================
--- Script   : 04_views.sql
--- Project  : Land Registration System
--- Student  : Manzi Fred
--- ID       : 26634
--- Group    : A
--- Purpose  : Create reporting, summary and protected views
--- Run as   : fred_admin connected to man_26634_fred_landregistration_db
--- =============================================================================
+-- ============================================================
+-- Script  : 04_views.sql
+-- Student : Manzi Fred
+-- ID      : 26634
+-- Group   : A
+-- Project : Land Registration System
+-- Purpose : Create reporting, summary and protected views
+-- Connect : fred_admin @ man_26634_fred_landregistration_db
+-- ============================================================
 
--- =============================================================================
--- VIEW 1: vw_parcel_full_details (Reporting View)
--- Purpose: Joins PARCEL, OWNER, LOCATION, REGISTRATION, VALUATION into one
---          readable result for land officers to query parcel information.
--- =============================================================================
+-- ============================================================
+-- VIEW 1: vw_parcel_full_details  (reporting view)
+-- Joins PARCEL, OWNER, LOCATION, REGISTRATION and VALUATION
+-- into a single readable result that land officers can query
+-- without writing their own joins each time.
+-- The subquery picks the most recent valuation per parcel so
+-- only one valuation row appears per parcel in the result.
+-- ============================================================
 CREATE OR REPLACE VIEW vw_parcel_full_details AS
 SELECT
     p.parcel_id,
@@ -45,50 +48,51 @@ LEFT JOIN (
     ) mv ON v.parcel_id = mv.parcel_id AND v.val_date = mv.max_date
 ) lv ON p.parcel_id = lv.parcel_id;
 
--- Query the view
 SELECT * FROM vw_parcel_full_details
 ORDER BY district, parcel_id
 FETCH FIRST 20 ROWS ONLY;
 
--- =============================================================================
--- VIEW 2: vw_registration_summary (Summary View with GROUP BY)
--- Purpose: Shows total registrations, parcels and total land area per district.
---          Used by management for district-level reporting.
--- =============================================================================
+-- ============================================================
+-- VIEW 2: vw_registration_summary  (summary / GROUP BY view)
+-- Gives management a district-level breakdown: how many parcels
+-- exist per land type, total area, average valuation, and how
+-- many have open disputes. Used for monthly reporting.
+-- ============================================================
 CREATE OR REPLACE VIEW vw_registration_summary AS
 SELECT
     l.district,
     p.land_type,
-    COUNT(DISTINCT p.parcel_id)         AS total_parcels,
-    COUNT(DISTINCT r.reg_id)            AS total_registrations,
-    SUM(p.size_m2)                      AS total_area_m2,
-    ROUND(AVG(v.val_amount), 2)         AS avg_valuation_rwf,
-    SUM(v.val_amount)                   AS total_value_rwf,
+    COUNT(DISTINCT p.parcel_id)                         AS total_parcels,
+    COUNT(DISTINCT r.reg_id)                            AS total_registrations,
+    SUM(p.size_m2)                                      AS total_area_m2,
+    ROUND(AVG(v.val_amount), 2)                         AS avg_valuation_rwf,
+    SUM(v.val_amount)                                   AS total_value_rwf,
     COUNT(DISTINCT CASE WHEN r.reg_status = 'ACTIVE'
-          THEN r.reg_id END)            AS active_registrations,
+          THEN r.reg_id END)                            AS active_registrations,
     COUNT(DISTINCT CASE WHEN d.dispute_status = 'OPEN'
-          THEN d.dispute_id END)        AS open_disputes
+          THEN d.dispute_id END)                        AS open_disputes
 FROM parcel p
-JOIN location l         ON p.location_id  = l.location_id
-LEFT JOIN registration r ON p.parcel_id  = r.parcel_id
-LEFT JOIN valuation v    ON p.parcel_id  = v.parcel_id
-LEFT JOIN dispute d      ON p.parcel_id  = d.parcel_id
+JOIN location l          ON p.location_id  = l.location_id
+LEFT JOIN registration r ON p.parcel_id    = r.parcel_id
+LEFT JOIN valuation v    ON p.parcel_id    = v.parcel_id
+LEFT JOIN dispute d      ON p.parcel_id    = d.parcel_id
 GROUP BY l.district, p.land_type
 ORDER BY l.district, p.land_type;
 
--- Query the view
 SELECT * FROM vw_registration_summary;
 
--- =============================================================================
--- VIEW 3: vw_active_registrations (Protected View — WITH READ ONLY)
--- Purpose: Exposes only ACTIVE registration records to read-only users.
---          WITH READ ONLY prevents any INSERT, UPDATE or DELETE through this view.
---          Used for external reporting tools and Oracle APEX dashboard queries.
--- Why READ ONLY and not CHECK OPTION: READ ONLY is used here because this view
--- is for display only — no data entry happens through it. CHECK OPTION would
--- allow inserts/updates but restrict them to rows matching the WHERE clause,
--- which is not what we want for a security-focused reporting view.
--- =============================================================================
+-- ============================================================
+-- VIEW 3: vw_active_registrations  (protected — WITH READ ONLY)
+-- Shows only ACTIVE registration records. The WITH READ ONLY
+-- clause stops any INSERT, UPDATE or DELETE from going through
+-- this view. External reporting tools and APEX pages use it;
+-- they should never be able to modify registration data.
+--
+-- Why READ ONLY and not CHECK OPTION?
+-- CHECK OPTION would allow writes but restrict them to rows
+-- where reg_status = 'ACTIVE'. That still permits modifications,
+-- which is not what we want here. READ ONLY blocks all DML.
+-- ============================================================
 CREATE OR REPLACE VIEW vw_active_registrations AS
 SELECT
     r.reg_id,
@@ -119,19 +123,20 @@ LEFT JOIN (
 WHERE r.reg_status = 'ACTIVE'
 WITH READ ONLY;
 
--- Query the protected view
 SELECT * FROM vw_active_registrations
 ORDER BY district
 FETCH FIRST 20 ROWS ONLY;
 
--- Test that READ ONLY works (must fail with ORA-42399)
+-- This insert must fail with ORA-42399:
 -- INSERT INTO vw_active_registrations (reg_id, parcel_id, owner_id, reg_date, reg_status)
 -- VALUES ('R_TEST', 'P001', 'O001', SYSDATE, 'ACTIVE');
 
--- =============================================================================
--- VIEW 4: vw_transfer_history (Additional reporting view)
--- Purpose: Shows complete ownership transfer history with owner names.
--- =============================================================================
+-- ============================================================
+-- VIEW 4: vw_transfer_history  (additional reporting view)
+-- Shows the full ownership transfer chain for every parcel
+-- with owner names instead of IDs, making it readable for
+-- land officers who do not know the ID values.
+-- ============================================================
 CREATE OR REPLACE VIEW vw_transfer_history AS
 SELECT
     t.transfer_id,
@@ -149,16 +154,9 @@ JOIN owner o_from       ON t.from_owner_id   = o_from.owner_id
 JOIN owner o_to         ON t.to_owner_id     = o_to.owner_id
 ORDER BY t.transfer_date DESC;
 
--- Query the view
 SELECT * FROM vw_transfer_history FETCH FIRST 20 ROWS ONLY;
 
--- =============================================================================
--- Verify all views
--- =============================================================================
+-- Confirm all views are created
 SELECT view_name, read_only
 FROM user_views
 ORDER BY view_name;
-
--- =============================================================================
--- END OF SCRIPT
--- =============================================================================

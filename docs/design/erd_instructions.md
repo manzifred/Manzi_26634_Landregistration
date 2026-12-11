@@ -1,18 +1,20 @@
 # ERD Instructions — Land Registration System
-## Draw this in draw.io → export as erd.png
 
-Go to https://app.diagrams.net/ and draw the following logical ERD in crow's-foot notation.
+**Student:** Manzi Fred | **ID:** 26634
+**Tool:** draw.io (https://app.diagrams.net)
+**Output file:** docs/design/erd.png
 
 ---
 
-## Entities and Their Attributes
+## Entities and attributes
 
 ### OWNER
 - **owner_id** (PK)
 - full_name
-- national_id (UNIQUE)
+- national_id (UQ)
 - dob
 - phone
+- email
 
 ### LOCATION
 - **location_id** (PK)
@@ -56,45 +58,48 @@ Go to https://app.diagrams.net/ and draw the following logical ERD in crow's-foo
 - description
 - dispute_status
 - raised_date
+- resolved_date
 
 ### AUDIT_LOG
-- **log_id** (PK)
+- **log_id** (PK, identity)
 - table_name
 - operation
 - changed_by
 - change_date
+- record_id
 - old_value
 - new_value
 
 ---
 
-## Relationships to Draw (Crow's Foot Notation)
+## Relationships (crow's foot notation)
 
-| From | To | Cardinality | Label |
-|------|----|-------------|-------|
-| OWNER | PARCEL | One(mandatory) to Many(optional) | owns |
-| LOCATION | PARCEL | One(mandatory) to Many(optional) | located in |
-| PARCEL | REGISTRATION | One(mandatory) to Many(optional) | registered as |
-| OWNER | REGISTRATION | One(mandatory) to Many(optional) | registered by |
-| PARCEL | VALUATION | One(mandatory) to Many(optional) | valued as |
-| PARCEL | TRANSFER | One(mandatory) to Many(optional) | transferred via |
-| OWNER | TRANSFER (from) | One(mandatory) to Many(optional) | transfers from |
-| OWNER | TRANSFER (to) | One(mandatory) to Many(optional) | transfers to |
-| PARCEL | DISPUTE | One(mandatory) to Many(optional) | disputed in |
-| OWNER | DISPUTE | One(mandatory) to Many(optional) | raises |
+| From | To | Cardinality | Delete rule | Label |
+|------|----|-------------|-------------|-------|
+| OWNER | PARCEL | One mandatory → Many optional | NO ACTION | owns |
+| LOCATION | PARCEL | One mandatory → Many optional | NO ACTION | located in |
+| PARCEL | REGISTRATION | One mandatory → Many optional | ON DELETE CASCADE | registered as |
+| OWNER | REGISTRATION | One mandatory → Many optional | NO ACTION | registered by |
+| PARCEL | VALUATION | One mandatory → Many optional | ON DELETE CASCADE | valued as |
+| PARCEL | TRANSFER | One mandatory → Many optional | ON DELETE CASCADE | transferred via |
+| OWNER | TRANSFER (from) | One mandatory → Many optional | NO ACTION | transfers from |
+| OWNER | TRANSFER (to) | One mandatory → Many optional | NO ACTION | transfers to |
+| PARCEL | DISPUTE | One mandatory → Many optional | ON DELETE CASCADE | disputed in |
+| OWNER | DISPUTE | One optional → Many optional | ON DELETE SET NULL | raises |
 
 ---
 
-## Tips for Drawing in draw.io
+## Drawing steps in draw.io
 
-1. Use **Entity Relationship** shapes from the sidebar (search "ERD")
-2. Use **crow's foot** connectors — right-click connector → Edit Connection → select crow's foot style
-3. Mark PK columns in **bold**
-4. Mark FK columns with *(FK)* label
-5. Use different colors per entity group:
-   - OWNER, LOCATION → Blue
-   - PARCEL → Orange (central entity)
-   - REGISTRATION, VALUATION, TRANSFER, DISPUTE → Green
-   - AUDIT_LOG → Red
-6. Export: File → Export As → PNG → save as `erd.png`
-7. Upload `erd.png` to `docs/design/` folder on GitHub
+1. Open https://app.diagrams.net and start a blank diagram.
+2. Search "ERD" in the shape panel on the left and use the Entity Relationship shapes.
+3. Use crow's foot connectors — right-click a connector → Edit Connection → select crow's foot style.
+4. Mark PK columns in **bold**. Mark FK columns with *(FK)*.
+5. Label each relationship line with the delete rule from the table above.
+6. Colour coding to make the diagram easier to read:
+   - OWNER, LOCATION → blue (parent/reference tables)
+   - PARCEL → orange (central entity)
+   - REGISTRATION, VALUATION, TRANSFER, DISPUTE → green (child tables)
+   - AUDIT_LOG → red (append-only log)
+7. Export: File → Export As → PNG → save as `erd.png`.
+8. Place `erd.png` in the `docs/design/` folder.

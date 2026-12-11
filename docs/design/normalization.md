@@ -6,13 +6,13 @@
 
 ---
 
-## Step 0 — The Raw Record (Unnormalized Form — UNF)
+## Step 0 — The Raw Record (Unnormalized — UNF)
 
-The raw data arrives as one wide CSV row per parcel. One row mixes owner details,
-parcel details, registration details, valuation, transfer history, and dispute information
-all together — a classic UNF wide table.
+The raw data comes as one wide CSV row per parcel. A single row mixes owner
+details, parcel attributes, registration dates, valuation figures, transfer
+history and dispute information all together — a classic flat UNF structure.
 
-**UNF Table: LAND_RECORDS (sample — 5 rows)**
+**UNF Table: LAND_RECORDS (5 sample rows)**
 
 | parcel_id | owner_name | national_id | dob | phone | district | sector | cell | land_type | size_m2 | reg_date | reg_status | val_date | val_amount | assessed_by | transfer_date | prev_owner | transfer_reason | dispute_status | dispute_description |
 |-----------|------------|-------------|-----|-------|----------|--------|------|-----------|---------|----------|------------|----------|------------|-------------|---------------|------------|-----------------|----------------|---------------------|
@@ -23,26 +23,27 @@ all together — a classic UNF wide table.
 | P010 | Owner_010 | NID_010 | 1978-01-07 | +250780000010 | Nyarugenge | Nyarugenge | Nyarugenge | Commercial | 600 | 2019-08-14 | ACTIVE | 2020-12-01 | 30000000 | Assessor_C | | | | None | |
 
 **Problems in UNF:**
-- One row holds multiple concerns: owner info + parcel info + registration + valuation + transfer + dispute
-- transfer_date, prev_owner, transfer_reason are **repeating groups** — a parcel can have multiple transfers over time, but only the latest is stored here
-- val_date and val_amount repeat — a parcel can have multiple valuations over time
-- owner details (national_id, dob, phone) repeat wherever an owner has multiple parcels
+- One row holds six different concerns: owner info, parcel info, registration, valuation, transfer and dispute.
+- transfer_date, prev_owner and transfer_reason are repeating groups — a parcel can have multiple transfers over time but the flat structure only stores the most recent one.
+- val_date and val_amount are also repeating — a parcel can be revalued many times.
+- Owner details (national_id, dob, phone) repeat on every parcel owned by the same person.
 
 ---
 
 ## Step 1 — First Normal Form (1NF)
 
-**Rule:** Remove repeating groups. Every column must hold one atomic (single) value.
-Every row must be uniquely identifiable.
+**Rule:** Remove repeating groups. Every column must hold one atomic value
+and every row must be uniquely identifiable.
 
-**What changed and why:**
-The UNF table stores only the most recent transfer and valuation per parcel, hiding the fact
-that a parcel can have multiple transfers and valuations over time. These are **repeating groups**.
-We split them into separate flat tables. Each row now has a unique key.
+**What changed:**
+The flat table hides repeating groups by storing only the latest transfer and
+the latest valuation per parcel. We split these into separate flat tables so
+that multiple transfers or valuations per parcel can each be stored as their
+own row.
 
 **1NF Tables (5 real rows each):**
 
-### LAND_RECORD_1NF (flattened — one row per parcel)
+### LAND_RECORD_1NF
 Key: parcel_id
 
 | parcel_id | owner_name | national_id | dob | phone | district | sector | cell | land_type | size_m2 | reg_date | reg_status | dispute_status | dispute_description |
@@ -53,7 +54,7 @@ Key: parcel_id
 | P009 | Owner_009 | NID_009 | 1982-09-30 | +250780000009 | Kicukiro | Kinamba | Kinamba | Residential | 380 | 2020-11-18 | ACTIVE | None | |
 | P010 | Owner_010 | NID_010 | 1978-01-07 | +250780000010 | Nyarugenge | Nyarugenge | Nyarugenge | Commercial | 600 | 2019-08-14 | ACTIVE | None | |
 
-### VALUATION_1NF (removed repeating valuation group)
+### VALUATION_1NF
 Key: (parcel_id, val_date)
 
 | parcel_id | val_date | val_amount | assessed_by |
@@ -64,7 +65,7 @@ Key: (parcel_id, val_date)
 | P009 | 2021-10-22 | 10000000 | Assessor_A |
 | P010 | 2020-12-01 | 30000000 | Assessor_C |
 
-### TRANSFER_1NF (removed repeating transfer group)
+### TRANSFER_1NF
 Key: (parcel_id, transfer_date)
 
 | parcel_id | transfer_date | prev_owner | transfer_reason |
@@ -79,22 +80,22 @@ Key: (parcel_id, transfer_date)
 
 ## Step 2 — Second Normal Form (2NF)
 
-**Rule:** Remove partial dependencies. Every non-key column must depend on the
-**whole** primary key, not just part of it.
+**Rule:** Remove partial dependencies. Every non-key column must depend on
+the **whole** primary key.
 
-**What changed and why:**
-In LAND_RECORD_1NF, the key is parcel_id. Owner details (owner_name, national_id, dob, phone)
-depend only on the **owner**, not on the parcel itself — that is a **partial dependency**.
-One owner can own multiple parcels, so storing owner details in the parcel table causes
-redundancy. We separate OWNER from PARCEL.
+**What changed:**
+In LAND_RECORD_1NF the key is parcel_id. Owner details (owner_name, national_id,
+dob, phone) depend on the owner, not on the parcel. One owner can hold multiple
+parcels, so storing owner details in the parcel row causes redundancy and
+update anomalies. These columns move to a separate OWNER table.
 
-Similarly, in TRANSFER_1NF, prev_owner is just a name string, not a foreign key — it needs
-to reference the OWNER table properly.
+In TRANSFER_1NF, prev_owner is stored as a plain name string. This needs to
+become a proper foreign key reference to the OWNER table.
 
 **2NF Tables (5 real rows each):**
 
 ### OWNER_2NF
-Key: owner_id (derived from owner_name)
+Key: owner_id
 
 | owner_id | owner_name | national_id | dob | phone |
 |----------|------------|-------------|-----|-------|
@@ -104,8 +105,7 @@ Key: owner_id (derived from owner_name)
 | O009 | Owner_009 | NID_009 | 1982-09-30 | +250780000009 |
 | O010 | Owner_010 | NID_010 | 1978-01-07 | +250780000010 |
 
-**Partial dependency removed:** owner_name, national_id, dob, phone depended only on the owner,
-not on the parcel. They move to OWNER table.
+**Partial dependency removed:** owner_name, national_id, dob and phone depended only on the owner, not on which parcel was selected.
 
 ### PARCEL_2NF
 Key: parcel_id | FK: owner_id
@@ -119,7 +119,6 @@ Key: parcel_id | FK: owner_id
 | P010 | O010 | Nyarugenge | Nyarugenge | Nyarugenge | Commercial | 600 | 2019-08-14 | ACTIVE |
 
 ### VALUATION_2NF (unchanged — already fully dependent on composite key)
-Key: (parcel_id, val_date)
 
 | parcel_id | val_date | val_amount | assessed_by |
 |-----------|----------|------------|-------------|
@@ -145,34 +144,29 @@ Key: (parcel_id, transfer_date) | FK: parcel_id, from_owner_id, to_owner_id
 ## Step 3 — Third Normal Form (3NF)
 
 **Rule:** Remove transitive dependencies. Every non-key column must depend
-**directly** on the primary key, not on another non-key column.
+directly on the primary key, not through another non-key column.
 
-**What changed and why:**
+**What changed:**
 
-**1. Location transitive dependency:**
-In PARCEL_2NF, the columns sector and cell depend on district, not directly on parcel_id.
-Specifically: cell → sector → district. This is a **transitive dependency**.
-district, sector, cell move to a LOCATION table.
+**1. Location transitive dependency:**  
+In PARCEL_2NF, sector and cell depend on district, not on parcel_id.
+The dependency chain is cell → sector → district — a textbook transitive
+dependency. These three columns move to a LOCATION table so that each
+address combination is stored once.
 
-**2. Assessor transitive dependency:**
-In VALUATION_2NF, assessed_by is just a name string. If we ever need assessor details
-(phone, qualification), they would repeat across many valuations. This is a transitive
-dependency: val_amount and assessed_by depend on the valuation, but assessor details
-would depend on assessed_by. We create an ASSESSOR reference or keep assessed_by as
-a simple VARCHAR (acceptable at logical level since assessor details are out of scope).
+**2. Registration as a separate entity:**  
+reg_date and reg_status describe a legal event (the act of registering),
+not a physical attribute of the land. A parcel can be deregistered and
+re-registered, so both columns need their own table with its own primary key.
 
-**3. Registration as a separate entity:**
-reg_date and reg_status in PARCEL_2NF describe a registration event, not a parcel attribute.
-A parcel could theoretically be deregistered and re-registered. We separate REGISTRATION.
-
-**4. Dispute as a separate table:**
-dispute_status and dispute_description were in the flat table. A parcel can have multiple
-disputes over time — this is a **repeating group** that also contains a transitive dependency
-on the dispute itself. DISPUTE becomes its own table.
+**3. Dispute as a separate table:**  
+dispute_status and dispute_description were flat columns, but a parcel can
+accumulate multiple disputes over time. Keeping them flat would only capture
+the most recent dispute. DISPUTE becomes its own table with a row per dispute.
 
 **3NF Final Tables (5 real rows each):**
 
-### OWNER (3NF)
+### OWNER
 Key: owner_id
 
 | owner_id | full_name | national_id | dob | phone |
@@ -183,7 +177,7 @@ Key: owner_id
 | O009 | Owner_009 | NID_009 | 1982-09-30 | +250780000009 |
 | O010 | Owner_010 | NID_010 | 1978-01-07 | +250780000010 |
 
-### LOCATION (3NF) — transitive dependency removed from PARCEL
+### LOCATION
 Key: location_id
 
 | location_id | district | sector | cell |
@@ -194,10 +188,9 @@ Key: location_id
 | L004 | Kicukiro | Kinamba | Kinamba |
 | L005 | Nyarugenge | Nyarugenge | Nyarugenge |
 
-**Transitive dependency removed:** sector and cell depended on district (cell → sector → district),
-not directly on parcel_id. They move to LOCATION table.
+**Transitive dependency removed:** sector and cell depended on district, not on parcel_id.
 
-### PARCEL (3NF)
+### PARCEL
 Key: parcel_id | FK: owner_id, location_id
 
 | parcel_id | owner_id | location_id | land_type | size_m2 |
@@ -208,7 +201,7 @@ Key: parcel_id | FK: owner_id, location_id
 | P009 | O009 | L004 | Residential | 380 |
 | P010 | O010 | L005 | Commercial | 600 |
 
-### REGISTRATION (3NF) — separated from PARCEL
+### REGISTRATION
 Key: reg_id | FK: parcel_id, owner_id
 
 | reg_id | parcel_id | owner_id | reg_date | reg_status |
@@ -219,10 +212,9 @@ Key: reg_id | FK: parcel_id, owner_id
 | R009 | P009 | O009 | 2020-11-18 | ACTIVE |
 | R010 | P010 | O010 | 2019-08-14 | ACTIVE |
 
-**Transitive dependency removed:** reg_date and reg_status describe a registration event,
-not a property of the parcel. They depend on reg_id, not parcel_id directly.
+**Transitive dependency removed:** reg_date and reg_status describe the registration event, not the parcel.
 
-### VALUATION (3NF)
+### VALUATION
 Key: val_id | FK: parcel_id
 
 | val_id | parcel_id | val_date | val_amount | assessed_by |
@@ -233,7 +225,7 @@ Key: val_id | FK: parcel_id
 | V009 | P009 | 2021-10-22 | 10000000 | Assessor_A |
 | V010 | P010 | 2020-12-01 | 30000000 | Assessor_C |
 
-### TRANSFER (3NF)
+### TRANSFER
 Key: transfer_id | FK: parcel_id, from_owner_id, to_owner_id
 
 | transfer_id | parcel_id | from_owner_id | to_owner_id | transfer_date | transfer_reason |
@@ -244,61 +236,61 @@ Key: transfer_id | FK: parcel_id, from_owner_id, to_owner_id
 | T004 | P029 | O018 | O029 | 2022-09-14 | Donation |
 | T005 | P039 | O025 | O039 | 2023-07-05 | Sale |
 
-### DISPUTE (3NF)
+### DISPUTE
 Key: dispute_id | FK: parcel_id, raised_by_owner_id
 
 | dispute_id | parcel_id | raised_by_owner_id | description | dispute_status | raised_date |
 |------------|-----------|-------------------|-------------|----------------|-------------|
-| D001 | P045 | O033 | Boundary dispute with neighbor | OPEN | 2023-05-10 |
+| D001 | P045 | O033 | Boundary dispute with neighbour | OPEN | 2023-05-10 |
 | D002 | P021 | O012 | Overlapping parcel boundaries | RESOLVED | 2022-11-01 |
 | D003 | P013 | O009 | Ownership claim after transfer | OPEN | 2023-02-14 |
 | D004 | P032 | O028 | Disputed inheritance claim | RESOLVED | 2021-07-20 |
-| D005 | P067 | O055 | Boundary dispute with neighbor | OPEN | 2024-01-08 |
+| D005 | P067 | O055 | Boundary dispute with neighbour | OPEN | 2024-01-08 |
 
-### AUDIT_LOG (3NF — added for PL/SQL auditing in Phase VI)
-Key: log_id
+### AUDIT_LOG
+Key: log_id (identity, auto-generated)
 
 | log_id | table_name | operation | changed_by | change_date | old_value | new_value |
 |--------|------------|-----------|------------|-------------|-----------|-----------|
-| A001 | REGISTRATION | INSERT | land_officer_01 | 2019-01-15 | NULL | P001/ACTIVE |
-| A002 | TRANSFER | INSERT | land_officer_02 | 2021-03-01 | Owner_001 | Owner_002 |
-| A003 | REGISTRATION | UPDATE | land_officer_01 | 2022-06-15 | ACTIVE | INACTIVE |
-| A004 | DISPUTE | INSERT | land_officer_03 | 2023-05-10 | NULL | P045/OPEN |
-| A005 | VALUATION | INSERT | assessor_A | 2020-06-01 | NULL | 12000000 |
+| 1 | REGISTRATION | INSERT | land_officer_01 | 2019-01-15 | NULL | P001/ACTIVE |
+| 2 | TRANSFER | INSERT | land_officer_02 | 2021-03-01 | Owner_001 | Owner_002 |
+| 3 | REGISTRATION | UPDATE | land_officer_01 | 2022-06-15 | ACTIVE | INACTIVE |
+| 4 | DISPUTE | INSERT | land_officer_03 | 2023-05-10 | NULL | P045/OPEN |
+| 5 | VALUATION | INSERT | assessor_A | 2020-06-01 | NULL | 12000000 |
 
 ---
 
-## Summary of Normalization Steps
+## Normalization summary
 
-| Step | Form | What Was Removed | Why |
-|------|------|-----------------|-----|
-| UNF → 1NF | First Normal Form | Repeating groups (transfers, valuations stored as single columns per row) | Each row must have one value per column; multiple transfers per parcel is a repeating group |
-| 1NF → 2NF | Second Normal Form | Partial dependencies (owner details depending only on owner, not parcel) | In a table with composite key, every column must depend on the whole key |
-| 2NF → 3NF | Third Normal Form | Transitive dependencies (cell → sector → district; reg_date/status describing event not parcel) | Every non-key column must depend directly on the primary key, not through another column |
+| Step | Form | What was removed | Reason |
+|------|------|-----------------|--------|
+| UNF → 1NF | First Normal Form | Repeating groups: transfers and valuations stored as single flat columns | A parcel can have multiple transfers and valuations; each needs its own row |
+| 1NF → 2NF | Second Normal Form | Partial dependency: owner details depending on the owner, not on the parcel | With key = parcel_id, every column must depend on that key, not on part of it |
+| 2NF → 3NF | Third Normal Form | Transitive dependencies: cell → sector → district; reg_date/status describing an event, not the parcel | Every non-key column must depend directly on the primary key, not through another column |
 
 ---
 
-## Field Mapping: Raw CSV → 3NF Tables
+## Field mapping: raw CSV → 3NF tables
 
-| Raw CSV Column | Target Table | Target Column | Type Conversion |
-|----------------|-------------|---------------|-----------------|
-| parcel_id | PARCEL | parcel_id | None (keep as VARCHAR) |
+| Raw CSV column | Target table | Target column | Conversion needed |
+|----------------|-------------|---------------|------------------|
+| parcel_id | PARCEL | parcel_id | None |
 | owner_name | OWNER | full_name | None |
 | national_id | OWNER | national_id | None |
-| dob | OWNER | dob | TEXT → DATE (TO_DATE) |
+| dob | OWNER | dob | TEXT → DATE |
 | phone | OWNER | phone | None |
 | district | LOCATION | district | None |
 | sector | LOCATION | sector | None |
 | cell | LOCATION | cell | None |
-| land_type | PARCEL | land_type | None |
+| land_type | PARCEL | land_type | Capitalise with INITCAP |
 | size_m2 | PARCEL | size_m2 | TEXT → NUMBER |
 | reg_date | REGISTRATION | reg_date | TEXT → DATE |
-| reg_status | REGISTRATION | reg_status | None (add CHECK constraint) |
+| reg_status | REGISTRATION | reg_status | UPPER(); add CHECK constraint |
 | val_date | VALUATION | val_date | TEXT → DATE |
-| val_amount | VALUATION | val_amount | TEXT → NUMBER (remove commas) |
+| val_amount | VALUATION | val_amount | Remove commas; TEXT → NUMBER |
 | assessed_by | VALUATION | assessed_by | None |
-| transfer_date | TRANSFER | transfer_date | TEXT → DATE (NULL if blank) |
-| prev_owner | TRANSFER | from_owner_id | TEXT → FK lookup in OWNER |
+| transfer_date | TRANSFER | transfer_date | TEXT → DATE; NULL if blank |
+| prev_owner | TRANSFER | from_owner_id | Name → FK lookup in OWNER |
 | transfer_reason | TRANSFER | transfer_reason | None |
-| dispute_status | DISPUTE | dispute_status | None (add CHECK constraint) |
+| dispute_status | DISPUTE | dispute_status | None; add CHECK constraint |
 | dispute_description | DISPUTE | description | None |

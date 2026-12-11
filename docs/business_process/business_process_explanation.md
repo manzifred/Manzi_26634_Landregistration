@@ -1,95 +1,56 @@
 # Business Process Explanation
 ## Land Parcel Registration and Ownership Transfer
-### Land Registration System — INSY 8311
 
 **Student:** Manzi Fred | **ID:** 26634
-**Process Modeled:** Land Parcel Registration and Ownership Transfer
+**Course:** INSY 8311 – Database Development with PL/SQL
+**Process modelled:** Land Parcel Registration and Ownership Transfer
 
 ---
 
-## 1. Process Overview
+## 1. Overview
 
-The land registration process is the core operational workflow of the Land Registration System.
-It governs how a land parcel is officially recorded under a verified owner, and how ownership
-can be legally transferred from one party to another. The process ensures that every parcel has
-one active registration at a time, that all changes are traceable, and that disputed parcels
-cannot be transferred until the dispute is resolved.
+The land registration process is the main operational workflow of this system. It controls how a parcel is officially recorded under a verified owner, and how ownership can be legally transferred from one party to another. The key rules are: only one active registration exists per parcel at any time, all changes are traceable, and no disputed parcel can be transferred until the dispute is resolved.
 
 ---
 
-## 2. How the Process Begins
+## 2. How the process starts
 
-The process begins when a land owner or applicant visits the District Land Office and submits
-a registration application together with supporting documents. These documents include proof
-of ownership, national identification, and parcel location details such as district, sector,
-and size. The application is received by the Land Registration Officer who performs an initial
-review to confirm that all required documents are present and valid.
+The process begins when an owner or applicant visits the District Land Office with a registration application and supporting documents. These include proof of ownership, a national ID and the parcel location details (district, sector, size). The Land Registration Officer reviews the submission to confirm all required documents are present before anything else happens.
 
 ---
 
-## 3. What Each Actor Does
+## 3. What each actor does
 
-**Applicant / Owner:** Initiates the process by submitting an application with all required
-documents. If documents are found incomplete, the applicant is notified and must resubmit.
-In the transfer sub-process, the owner submits a transfer request to change ownership to
-a new party.
+**Applicant / Owner:** Submits the initial application. If documents are missing, the applicant is sent back to complete the submission. For transfers, the owner submits a transfer request naming the new owner.
 
-**Land Registration Officer:** Acts as the main coordinator. The officer checks documents,
-communicates with the applicant, coordinates the survey, and issues the registration
-certificate or transfer certificate upon approval. The officer also rejects applications
-when duplicates or disputes are detected.
+**Land Registration Officer:** Coordinates the whole process. Checks documents, contacts the applicant when anything is missing, coordinates the survey, and issues the registration or transfer certificate once approval is given. The officer also rejects applications when the system finds duplicates or existing disputes.
 
-**Surveyor:** Independently verifies the physical boundaries and size of the parcel on the
-ground. If the survey does not match the submitted documents, a re-survey is requested.
-The surveyor's approval is required before the District Office can proceed.
+**Surveyor:** Physically verifies the parcel boundaries and size on the ground. If the survey result does not match what was submitted, a re-survey is requested before the process can move forward.
 
-**District Land Office:** Provides the final administrative approval for registration. The
-District Office only acts after the surveyor confirms the parcel boundaries are correct.
+**District Land Office:** Gives the final administrative approval. The District Office only acts after the surveyor has confirmed the boundaries are correct.
 
-**System / Database:** The Oracle database enforces all business rules automatically. It
-checks for duplicate registrations before allowing a new entry. Upon approval, it inserts
-records into the PARCEL, REGISTRATION, and OWNER tables. A database trigger fires
-automatically and writes an entry into the AUDIT_LOG table, recording the user, operation
-type, and timestamp. During transfers, the system queries the DISPUTE table to check for
-active conflicts and blocks the transfer if any exist.
+**Database (Oracle):** Enforces all business rules automatically. It checks for duplicate active registrations before accepting a new one. On approval, it inserts rows into PARCEL, REGISTRATION and OWNER. A trigger fires immediately and writes a record into AUDIT_LOG with the user, operation type and timestamp. During transfers, the system queries the DISPUTE table and blocks the request if any open dispute is found on that parcel.
 
 ---
 
-## 4. How Decisions Are Made
+## 4. The key decisions
 
-Three key decisions control the flow of the process:
+**Documents complete?** — The Officer checks this. If incomplete, the application comes back to the applicant. If complete, the system checks for duplicates.
 
-1. **Documents complete?** — Made by the Officer. If NO, the applicant is sent back to
-   resubmit. If YES, the system checks for duplicates.
+**Duplicate registration found?** — The database checks this. If a parcel already has an ACTIVE registration, the application is rejected automatically. If not, it moves to the surveyor.
 
-2. **Duplicate found?** — Made by the System. If a parcel with the same ID already has
-   an ACTIVE registration, the application is automatically rejected. If NO duplicate,
-   the process moves to the surveyor.
+**Survey approved?** — The Surveyor decides. If the boundaries are wrong, a re-survey is requested. If correct, the District Office gives final sign-off.
 
-3. **Survey approved?** — Made by the Surveyor. If the boundaries are incorrect, a
-   re-survey is requested. If approved, the District Office gives final authorisation.
-
-4. **Dispute exists?** (Transfer only) — Made by the System. If an active dispute is
-   found on the parcel, the transfer is blocked and the owner is notified. If no dispute,
-   the transfer proceeds.
+**Active dispute exists?** (transfers only) — The database checks this. If an open dispute is found on the parcel, the transfer is blocked and the owner is notified. If no dispute, the transfer goes through.
 
 ---
 
-## 5. How Information Moves Between Actors
+## 5. How information moves between actors
 
-Information flows from the Applicant to the Officer via the application form. The Officer
-communicates decisions back to the Applicant verbally or in writing. Survey findings move
-from the Surveyor to the District Office as a formal report. The District Office communicates
-approval to the Officer, who then instructs the System to record the registration. The System
-generates AUDIT_LOG entries that management can query at any time to monitor all activity.
+The applicant brings documents to the Officer. The Officer communicates decisions back to the applicant verbally or in writing. The Surveyor sends a formal survey report to the District Office. The District Office notifies the Officer of approval, and the Officer then instructs the system to record the registration. The system writes audit log entries that can be queried at any time by management.
 
 ---
 
-## 6. How the Process Supports Operations and Management
+## 6. How the process supports operations and management
 
-Operationally, the process ensures no parcel is registered twice and no disputed parcel
-changes hands without resolution. This reduces fraud and land conflicts. At management level,
-the AUDIT_LOG and TRANSFER tables provide a complete, queryable history of all registrations
-and transfers, enabling land officers to detect anomalies, produce district-level statistics,
-and respond to disputes with full documentary evidence. The Oracle APEX dashboard visualises
-this data in real time for non-technical land management staff.
+At the operational level, the process makes sure no parcel is registered twice and no disputed parcel changes hands without resolution. This reduces fraud and land conflicts directly. At the management level, the AUDIT_LOG and TRANSFER tables give a full, queryable history of every registration and transfer. Land officers can spot unusual activity, produce district-level statistics and respond to disputes with documentary evidence. The Oracle APEX dashboard shows this data in real time for staff who do not have direct database access.

@@ -1,22 +1,21 @@
--- =============================================================================
--- Script   : 01_create_pdb.sql
--- Project  : Land Registration System
--- Student  : Manzi Fred
--- ID       : 26634
--- Group    : A
--- Purpose  : Create the Pluggable Database (PDB) for the capstone project
--- Run as   : SYSDBA on the CDB root (CDB$ROOT)
--- =============================================================================
+-- ============================================================
+-- Script  : 01_create_pdb.sql
+-- Student : Manzi Fred
+-- ID      : 26634
+-- Group   : A
+-- Project : Land Registration System
+-- Purpose : Create the PDB for the capstone project.
+-- Connect : SYSDBA on CDB root (CDB$ROOT)
+-- ============================================================
 
--- Step 1: Verify you are connected to CDB root
+-- Confirm you are on the CDB root before running anything
 SHOW CON_NAME;
 
--- Step 2: Check existing PDBs
+-- Check which PDBs already exist
 SELECT pdb_name, status FROM cdb_pdbs ORDER BY pdb_name;
 
--- Step 3: Create the PDB
--- Naming pattern: GroupName_StudentID_FirstName_ProjectName_DB
--- Group A, ID 26634, Name fred, Project landregistration
+-- Create the PDB
+-- Naming: GroupName_StudentID_FirstName_ProjectName_DB
 CREATE PLUGGABLE DATABASE mon_26634_fred_landregistration_db
   ADMIN USER fred_admin IDENTIFIED BY fred
   ROLES = (DBA)
@@ -29,16 +28,12 @@ CREATE PLUGGABLE DATABASE mon_26634_fred_landregistration_db
     '/opt/oracle/oradata/mon_26634_fred_landregistration_db/'
   );
 
--- Step 4: Open the PDB
+-- Open the PDB
 ALTER PLUGGABLE DATABASE mon_26634_fred_landregistration_db OPEN;
 
--- Step 5: Save state so the PDB opens automatically after CDB restart
+-- Save state so it opens automatically after a CDB restart
 ALTER PLUGGABLE DATABASE mon_26634_fred_landregistration_db SAVE STATE;
 
--- Step 6: Verify the PDB is open
+-- Confirm the PDB is open
 SELECT name, open_mode FROM v$pdbs
 WHERE name = 'MON_26634_FRED_LANDREGISTRATION_DB';
-
--- =============================================================================
--- END OF SCRIPT
--- =============================================================================
