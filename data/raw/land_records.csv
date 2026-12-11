@@ -1,0 +1,501 @@
+﻿parcel_id,owner_name,national_id,dob,phone,district,sector,cell,land_type,size_m2,reg_date,reg_status,val_date,val_amount,assessed_by,transfer_date,prev_owner,transfer_reason,dispute_status,dispute_description
+P001,Owner_001,NID1000001,1986-07-08,+250784284534,Gasabo,Kimironko,Kimisagara,Residential,6182,2020-05-25,ACTIVE,2021-11-11,25057474,Assessor_B,,,,None,
+P002,Owner_002,NID1000002,1963-07-14,+250787537378,Kicukiro,Gisozi,Biryogo,Residential,4802,2023-02-22,ACTIVE,2024-06-27,49397506,Assessor_C,,,,None,
+P003,Owner_003,NID1000003,1986-03-07,+250788330351,Huye,Kacyiru,Gikondo,Agricultural,5323,2014-07-05,ACTIVE,2015-03-05,35313915,Assessor_D,,,,None,
+P004,Owner_004,NID1000004,1994-06-04,+250786879926,Muhanga,Niboye,Niboye,Agricultural,1544,2014-02-16,ACTIVE,2015-11-07,8011229,Assessor_A,,,,None,
+P005,Owner_005,NID1000005,1974-08-01,+250782569458,Musanze,Gikondo,Gatenga,Commercial,2832,2020-09-06,ACTIVE,2021-09-13,14149628,Assessor_B,2022-10-22,Owner_004,Inheritance,None,
+P006,Owner_006,NID1000006,1992-01-20,+250785347989,Rubavu,Gitega,Gitega,Commercial,5705,2017-02-18,ACTIVE,2018-01-21,17301072,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P007,Owner_007,NID1000007,1983-03-26,+250789793596,Rusizi,Gatenga,Remera,Industrial,3606,2015-05-16,PENDING,2016-07-07,33203622,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P008,Owner_008,NID1000008,1975-09-04,+250786859174,Rwamagana,Kinamba,Kacyiru,Residential,4361,2017-07-19,PENDING,2018-03-11,17199806,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P009,Owner_009,NID1000009,1998-01-27,+250788284115,Kayonza,Nyarugenge,Kamatamu,Residential,2762,2017-01-18,INACTIVE,2018-09-23,33038643,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P010,Owner_010,NID1000010,1984-04-20,+250786808721,Nyarugenge,Remera,Kibagabaga,Residential,2663,2017-08-11,ACTIVE,2018-10-26,21583743,Assessor_C,2019-02-03,Owner_005,Donation,None,
+P011,Owner_011,NID1000011,1960-01-15,+250781536214,Gasabo,Kimironko,Kimisagara,Agricultural,209,2020-08-20,ACTIVE,2021-10-21,23495938,Assessor_D,,,,None,
+P012,Owner_012,NID1000012,1975-04-25,+250787731472,Kicukiro,Gisozi,Biryogo,Agricultural,5806,2015-03-06,ACTIVE,2016-11-12,23740470,Assessor_A,,,,None,
+P013,Owner_013,NID1000013,1999-11-03,+250783777460,Huye,Kacyiru,Gikondo,Commercial,1179,2019-09-07,ACTIVE,2020-05-19,42477600,Assessor_B,,,,None,
+P014,Owner_014,NID1000014,1971-09-16,+250785471782,Muhanga,Niboye,Niboye,Commercial,381,2015-07-14,ACTIVE,2016-05-20,23531167,Assessor_C,,,,None,
+P015,Owner_015,NID1000015,1970-05-09,+250782330088,Musanze,Gikondo,Gatenga,Industrial,6049,2022-11-27,ACTIVE,2023-07-12,34777459,Assessor_D,2023-02-14,Owner_008,Court Order,None,
+P016,Owner_016,NID1000016,1996-11-13,+250788531489,Rubavu,Gitega,Gitega,Residential,3596,2016-02-08,ACTIVE,2017-04-11,44152186,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P017,Owner_017,NID1000017,1999-01-21,+250781301910,Rusizi,Gatenga,Remera,Residential,4298,2019-03-06,PENDING,2020-05-13,32586702,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P018,Owner_018,NID1000018,1992-09-09,+250783994267,Rwamagana,Kinamba,Kacyiru,Residential,8479,2015-10-04,PENDING,2016-02-08,19232678,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P019,Owner_019,NID1000019,1963-01-23,+250786632158,Kayonza,Nyarugenge,Kamatamu,Agricultural,7726,2019-03-13,INACTIVE,2020-07-19,47262854,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P020,Owner_020,NID1000020,1955-05-26,+250785844311,Nyarugenge,Remera,Kibagabaga,Agricultural,2529,2016-08-24,ACTIVE,2017-02-11,38397828,Assessor_A,2018-09-06,Owner_017,Sale,None,
+P021,Owner_021,NID1000021,1958-02-17,+250789405612,Gasabo,Kimironko,Kimisagara,Commercial,6401,2015-01-01,ACTIVE,2016-11-19,14146689,Assessor_B,,,,None,
+P022,Owner_022,NID1000022,1975-02-04,+250788163761,Kicukiro,Gisozi,Biryogo,Commercial,4198,2018-10-22,ACTIVE,2019-11-07,14566299,Assessor_C,,,,None,
+P023,Owner_023,NID1000023,1988-08-17,+250787470476,Huye,Kacyiru,Gikondo,Industrial,4353,2016-08-27,ACTIVE,2017-05-03,49596489,Assessor_D,,,,None,
+P024,Owner_024,NID1000024,1979-08-06,+250788432814,Muhanga,Niboye,Niboye,Residential,7033,2017-08-03,ACTIVE,2018-07-23,29147190,Assessor_A,,,,None,
+P025,Owner_025,NID1000025,1958-07-22,+250786867121,Musanze,Gikondo,Gatenga,Residential,5555,2020-01-10,ACTIVE,2021-07-20,16679161,Assessor_B,2021-11-20,Owner_006,Inheritance,None,
+P026,Owner_026,NID1000026,1975-05-07,+250785570201,Rubavu,Gitega,Gitega,Residential,2140,2015-03-02,ACTIVE,2016-11-26,52259856,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P027,Owner_027,NID1000027,1979-01-10,+250786685900,Rusizi,Gatenga,Remera,Agricultural,486,2014-04-27,PENDING,2015-07-16,47090403,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P028,Owner_028,NID1000028,1956-04-16,+250786413033,Rwamagana,Kinamba,Kacyiru,Agricultural,6260,2023-02-04,PENDING,2024-04-10,48331871,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P029,Owner_029,NID1000029,1967-04-25,+250785669273,Kayonza,Nyarugenge,Kamatamu,Commercial,5618,2017-03-03,INACTIVE,2018-09-02,25499708,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P030,Owner_030,NID1000030,1992-03-01,+250786743639,Nyarugenge,Remera,Kibagabaga,Commercial,2079,2021-04-26,ACTIVE,2022-08-13,41842736,Assessor_C,2023-05-04,Owner_015,Donation,None,
+P031,Owner_031,NID1000031,1972-06-16,+250787396374,Gasabo,Kimironko,Kimisagara,Industrial,5463,2019-04-20,ACTIVE,2020-04-10,25007369,Assessor_D,,,,None,
+P032,Owner_032,NID1000032,1958-01-06,+250781017004,Kicukiro,Gisozi,Biryogo,Residential,1705,2015-08-26,ACTIVE,2016-04-24,16407199,Assessor_A,,,,None,
+P033,Owner_033,NID1000033,1999-11-18,+250786368076,Huye,Kacyiru,Gikondo,Residential,2400,2023-03-16,ACTIVE,2024-10-10,28295420,Assessor_B,,,,None,
+P034,Owner_034,NID1000034,1958-08-02,+250786988664,Muhanga,Niboye,Niboye,Residential,7280,2022-04-08,ACTIVE,2023-07-08,18729871,Assessor_C,,,,None,
+P035,Owner_035,NID1000035,1971-10-03,+250786409744,Musanze,Gikondo,Gatenga,Agricultural,4468,2020-01-12,ACTIVE,2021-08-11,32599110,Assessor_D,2022-09-06,Owner_017,Court Order,None,
+P036,Owner_036,NID1000036,1977-03-01,+250785299503,Rubavu,Gitega,Gitega,Agricultural,5792,2022-07-24,ACTIVE,2023-09-13,9634417,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P037,Owner_037,NID1000037,1963-11-04,+250782894546,Rusizi,Gatenga,Remera,Commercial,4289,2020-05-26,PENDING,2021-10-15,46814903,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P038,Owner_038,NID1000038,1993-03-21,+250783499690,Rwamagana,Kinamba,Kacyiru,Commercial,6147,2014-02-20,PENDING,2015-03-19,3753323,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P039,Owner_039,NID1000039,1984-09-11,+250788106267,Kayonza,Nyarugenge,Kamatamu,Industrial,8484,2017-02-13,INACTIVE,2018-02-16,45726189,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P040,Owner_040,NID1000040,1974-01-27,+250785244047,Nyarugenge,Remera,Kibagabaga,Residential,6743,2023-05-05,ACTIVE,2024-01-25,41317773,Assessor_A,2024-08-16,Owner_013,Sale,None,
+P041,Owner_041,NID1000041,1979-07-24,+250785616472,Gasabo,Kimironko,Kimisagara,Residential,2897,2019-01-23,ACTIVE,2020-08-02,10348439,Assessor_B,,,,None,
+P042,Owner_042,NID1000042,1963-03-24,+250786743025,Kicukiro,Gisozi,Biryogo,Residential,2304,2018-05-06,ACTIVE,2019-07-23,44935291,Assessor_C,,,,None,
+P043,Owner_043,NID1000043,1993-10-08,+250789229279,Huye,Kacyiru,Gikondo,Agricultural,4060,2022-11-08,ACTIVE,2023-10-07,25892242,Assessor_D,,,,None,
+P044,Owner_044,NID1000044,1965-07-09,+250781895322,Muhanga,Niboye,Niboye,Agricultural,678,2014-04-18,ACTIVE,2015-10-08,54710766,Assessor_A,,,,None,
+P045,Owner_045,NID1000045,1981-03-01,+250782136552,Musanze,Gikondo,Gatenga,Commercial,3705,2018-06-14,ACTIVE,2019-09-09,22297292,Assessor_B,2019-06-11,Owner_006,Inheritance,None,
+P046,Owner_046,NID1000046,1991-06-24,+250786142236,Rubavu,Gitega,Gitega,Commercial,3510,2017-06-18,ACTIVE,2018-02-22,5199280,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P047,Owner_047,NID1000047,1994-02-20,+250781383722,Rusizi,Gatenga,Remera,Industrial,4545,2023-07-16,PENDING,2024-07-16,35399206,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P048,Owner_048,NID1000048,1992-09-10,+250785889896,Rwamagana,Kinamba,Kacyiru,Residential,7377,2018-08-12,PENDING,2019-05-27,48286057,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P049,Owner_049,NID1000049,1955-05-14,+250789152648,Kayonza,Nyarugenge,Kamatamu,Residential,250,2015-08-14,INACTIVE,2016-04-05,15293623,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P050,Owner_050,NID1000050,1996-01-13,+250781053036,Nyarugenge,Remera,Kibagabaga,Residential,1478,2017-11-09,ACTIVE,2018-09-07,15553744,Assessor_C,2019-03-05,Owner_029,Donation,None,
+P051,Owner_051,NID1000051,1974-09-07,+250788398508,Gasabo,Kimironko,Kimisagara,Agricultural,4972,2021-02-06,ACTIVE,2022-03-23,30749934,Assessor_D,,,,None,
+P052,Owner_052,NID1000052,1983-11-07,+250786538833,Kicukiro,Gisozi,Biryogo,Agricultural,4305,2016-02-14,ACTIVE,2017-09-04,22582748,Assessor_A,,,,None,
+P053,Owner_053,NID1000053,1979-01-01,+250789723635,Huye,Kacyiru,Gikondo,Commercial,3251,2017-08-25,ACTIVE,2018-08-09,17650263,Assessor_B,,,,None,
+P054,Owner_054,NID1000054,1985-01-26,+250781893458,Muhanga,Niboye,Niboye,Commercial,2697,2014-02-05,ACTIVE,2015-04-19,39433128,Assessor_C,,,,None,
+P055,Owner_055,NID1000055,1988-07-08,+250789794924,Musanze,Gikondo,Gatenga,Industrial,4363,2015-02-14,ACTIVE,2016-09-01,7780083,Assessor_D,2017-02-20,Owner_029,Court Order,None,
+P056,Owner_056,NID1000056,1967-11-15,+250789774330,Rubavu,Gitega,Gitega,Residential,4156,2019-08-13,ACTIVE,2020-08-16,42507185,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P057,Owner_057,NID1000057,1957-04-04,+250786795079,Rusizi,Gatenga,Remera,Residential,7936,2016-01-21,PENDING,2017-09-18,28610986,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P058,Owner_058,NID1000058,1978-08-27,+250787743105,Rwamagana,Kinamba,Kacyiru,Residential,6763,2021-07-08,PENDING,2022-09-11,48137221,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P059,Owner_059,NID1000059,1958-02-15,+250783910642,Kayonza,Nyarugenge,Kamatamu,Agricultural,7241,2016-06-25,INACTIVE,2017-10-24,11906334,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P060,Owner_060,NID1000060,1967-04-17,+250787588891,Nyarugenge,Remera,Kibagabaga,Agricultural,2047,2017-11-19,ACTIVE,2018-11-09,54277537,Assessor_A,2018-03-23,Owner_050,Sale,None,
+P061,Owner_061,NID1000061,1961-07-15,+250785767974,Gasabo,Kimironko,Kimisagara,Commercial,6346,2021-02-08,ACTIVE,2022-02-23,37947938,Assessor_B,,,,None,
+P062,Owner_062,NID1000062,1976-02-04,+250783307162,Kicukiro,Gisozi,Biryogo,Commercial,6297,2015-08-14,ACTIVE,2016-11-24,52864412,Assessor_C,,,,None,
+P063,Owner_063,NID1000063,1969-07-18,+250789233996,Huye,Kacyiru,Gikondo,Industrial,2404,2022-04-23,ACTIVE,2023-08-24,16831264,Assessor_D,,,,None,
+P064,Owner_064,NID1000064,1994-08-09,+250788811998,Muhanga,Niboye,Niboye,Residential,5150,2014-04-09,ACTIVE,2015-03-05,6199784,Assessor_A,,,,None,
+P065,Owner_065,NID1000065,1981-03-25,+250788686559,Musanze,Gikondo,Gatenga,Residential,964,2021-02-19,ACTIVE,2022-01-10,32955941,Assessor_B,2023-04-19,Owner_043,Inheritance,None,
+P066,Owner_066,NID1000066,1993-04-21,+250788941609,Rubavu,Gitega,Gitega,Residential,2651,2017-04-27,ACTIVE,2018-09-14,3889672,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P067,Owner_067,NID1000067,1995-11-17,+250787131405,Rusizi,Gatenga,Remera,Agricultural,4329,2020-10-09,PENDING,2021-10-14,5209821,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P068,Owner_068,NID1000068,1983-03-14,+250788399056,Rwamagana,Kinamba,Kacyiru,Agricultural,1607,2017-05-24,PENDING,2018-07-04,31160770,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P069,Owner_069,NID1000069,1957-11-09,+250783170114,Kayonza,Nyarugenge,Kamatamu,Commercial,823,2019-11-03,INACTIVE,2020-10-13,54287612,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P070,Owner_070,NID1000070,1983-11-06,+250786406945,Nyarugenge,Remera,Kibagabaga,Commercial,2837,2023-03-21,ACTIVE,2024-03-16,21642404,Assessor_C,2025-11-27,Owner_057,Donation,None,
+P071,Owner_071,NID1000071,1968-08-24,+250787259773,Gasabo,Kimironko,Kimisagara,Industrial,678,2019-10-21,ACTIVE,2020-09-25,15889081,Assessor_D,,,,None,
+P072,Owner_072,NID1000072,1997-03-18,+250789423851,Kicukiro,Gisozi,Biryogo,Residential,3088,2014-08-17,ACTIVE,2015-02-12,45339891,Assessor_A,,,,None,
+P073,Owner_073,NID1000073,1998-10-03,+250781081084,Huye,Kacyiru,Gikondo,Residential,8257,2020-02-26,ACTIVE,2021-09-18,5573956,Assessor_B,,,,None,
+P074,Owner_074,NID1000074,1986-08-02,+250782204850,Muhanga,Niboye,Niboye,Residential,7313,2022-10-27,ACTIVE,2023-07-09,54575928,Assessor_C,,,,None,
+P075,Owner_075,NID1000075,1975-01-11,+250786651334,Musanze,Gikondo,Gatenga,Agricultural,2726,2019-10-19,ACTIVE,2020-05-22,11239857,Assessor_D,2021-08-11,Owner_051,Court Order,None,
+P076,Owner_076,NID1000076,1969-09-19,+250786164340,Rubavu,Gitega,Gitega,Agricultural,1333,2015-03-20,ACTIVE,2016-06-19,15611669,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P077,Owner_077,NID1000077,1959-09-21,+250786256319,Rusizi,Gatenga,Remera,Commercial,3625,2020-11-22,PENDING,2021-01-08,5176758,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P078,Owner_078,NID1000078,1983-10-06,+250785078422,Rwamagana,Kinamba,Kacyiru,Commercial,3129,2023-04-01,PENDING,2024-07-12,14765320,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P079,Owner_079,NID1000079,1975-07-04,+250781543123,Kayonza,Nyarugenge,Kamatamu,Industrial,1866,2023-10-23,INACTIVE,2024-05-18,46279808,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P080,Owner_080,NID1000080,1995-07-01,+250783512008,Nyarugenge,Remera,Kibagabaga,Residential,2570,2014-04-01,ACTIVE,2015-05-12,24414251,Assessor_A,2016-10-08,Owner_023,Sale,None,
+P081,Owner_081,NID1000081,1959-04-02,+250784073226,Gasabo,Kimironko,Kimisagara,Residential,5367,2022-04-25,ACTIVE,2023-10-07,26769581,Assessor_B,,,,None,
+P082,Owner_082,NID1000082,1978-05-20,+250787577577,Kicukiro,Gisozi,Biryogo,Residential,1850,2017-07-10,ACTIVE,2018-11-24,24490272,Assessor_C,,,,None,
+P083,Owner_083,NID1000083,1961-08-16,+250782902477,Huye,Kacyiru,Gikondo,Agricultural,3180,2016-07-02,ACTIVE,2017-07-04,16346153,Assessor_D,,,,None,
+P084,Owner_084,NID1000084,1977-10-08,+250787015637,Muhanga,Niboye,Niboye,Agricultural,7305,2014-10-07,ACTIVE,2015-08-05,46854081,Assessor_A,,,,None,
+P085,Owner_085,NID1000085,1963-09-06,+250786270409,Musanze,Gikondo,Gatenga,Commercial,2073,2015-09-15,ACTIVE,2016-05-16,28470646,Assessor_B,2016-10-13,Owner_027,Inheritance,None,
+P086,Owner_086,NID1000086,1987-08-01,+250782923725,Rubavu,Gitega,Gitega,Commercial,7817,2023-10-15,ACTIVE,2024-09-13,40099297,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P087,Owner_087,NID1000087,1957-10-08,+250784713575,Rusizi,Gatenga,Remera,Industrial,5571,2020-06-04,PENDING,2021-06-14,27939298,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P088,Owner_088,NID1000088,1974-02-26,+250785430346,Rwamagana,Kinamba,Kacyiru,Residential,6348,2022-05-22,PENDING,2023-05-10,30961388,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P089,Owner_089,NID1000089,1994-01-26,+250785654488,Kayonza,Nyarugenge,Kamatamu,Residential,7786,2015-07-03,INACTIVE,2016-09-15,18106604,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P090,Owner_090,NID1000090,1973-10-18,+250786227201,Nyarugenge,Remera,Kibagabaga,Residential,7730,2014-01-23,ACTIVE,2015-05-08,4309868,Assessor_C,2015-02-25,Owner_040,Donation,None,
+P091,Owner_091,NID1000091,1957-07-27,+250788918721,Gasabo,Kimironko,Kimisagara,Agricultural,7944,2023-04-25,ACTIVE,2024-01-27,5262574,Assessor_D,,,,None,
+P092,Owner_092,NID1000092,1993-08-17,+250784415069,Kicukiro,Gisozi,Biryogo,Agricultural,2741,2018-02-16,ACTIVE,2019-09-10,43733529,Assessor_A,,,,None,
+P093,Owner_093,NID1000093,1999-04-19,+250786169249,Huye,Kacyiru,Gikondo,Commercial,1102,2018-04-09,ACTIVE,2019-02-13,35924469,Assessor_B,,,,None,
+P094,Owner_094,NID1000094,1959-08-24,+250786670854,Muhanga,Niboye,Niboye,Commercial,2735,2018-06-16,ACTIVE,2019-03-04,25833994,Assessor_C,,,,None,
+P095,Owner_095,NID1000095,1987-06-27,+250789877345,Musanze,Gikondo,Gatenga,Industrial,242,2022-04-14,ACTIVE,2023-09-19,44059074,Assessor_D,2023-02-10,Owner_012,Court Order,None,
+P096,Owner_096,NID1000096,1980-04-11,+250783133209,Rubavu,Gitega,Gitega,Residential,2261,2018-08-19,ACTIVE,2019-06-10,37431472,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P097,Owner_097,NID1000097,1989-08-13,+250786842286,Rusizi,Gatenga,Remera,Residential,8538,2017-02-22,PENDING,2018-04-06,3811235,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P098,Owner_098,NID1000098,1982-01-01,+250784822574,Rwamagana,Kinamba,Kacyiru,Residential,2090,2018-05-10,PENDING,2019-08-15,53293851,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P099,Owner_099,NID1000099,1992-03-10,+250785359918,Kayonza,Nyarugenge,Kamatamu,Agricultural,8531,2014-01-05,INACTIVE,2015-04-22,18369732,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P100,Owner_100,NID1000100,1960-11-24,+250782674814,Nyarugenge,Remera,Kibagabaga,Agricultural,7387,2016-08-03,ACTIVE,2017-04-10,8629369,Assessor_A,2018-07-15,Owner_025,Sale,None,
+P101,Owner_101,NID1000101,1980-09-12,+250787369761,Gasabo,Kimironko,Kimisagara,Commercial,1066,2016-07-16,ACTIVE,2017-08-08,13770129,Assessor_B,,,,None,
+P102,Owner_102,NID1000102,1961-03-04,+250788612034,Kicukiro,Gisozi,Biryogo,Commercial,3986,2015-09-13,ACTIVE,2016-09-10,10987135,Assessor_C,,,,None,
+P103,Owner_103,NID1000103,1993-04-17,+250786405647,Huye,Kacyiru,Gikondo,Industrial,8296,2014-08-19,ACTIVE,2015-11-15,4822209,Assessor_D,,,,None,
+P104,Owner_104,NID1000104,1991-05-03,+250788655229,Muhanga,Niboye,Niboye,Residential,3865,2022-04-12,ACTIVE,2023-11-11,53786106,Assessor_A,,,,None,
+P105,Owner_105,NID1000105,1973-03-14,+250783851681,Musanze,Gikondo,Gatenga,Residential,7810,2019-07-17,ACTIVE,2020-09-22,21890340,Assessor_B,2021-06-03,Owner_103,Inheritance,None,
+P106,Owner_106,NID1000106,1969-05-18,+250783485633,Rubavu,Gitega,Gitega,Residential,3606,2023-11-21,ACTIVE,2024-09-04,35981883,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P107,Owner_107,NID1000107,1957-03-11,+250784622959,Rusizi,Gatenga,Remera,Agricultural,3564,2015-03-27,PENDING,2016-02-20,18756854,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P108,Owner_108,NID1000108,1990-07-24,+250782983809,Rwamagana,Kinamba,Kacyiru,Agricultural,8177,2023-06-25,PENDING,2024-10-06,46927881,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P109,Owner_109,NID1000109,1983-08-23,+250789052872,Kayonza,Nyarugenge,Kamatamu,Commercial,2154,2017-08-14,INACTIVE,2018-03-13,29016424,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P110,Owner_110,NID1000110,1997-01-27,+250789863698,Nyarugenge,Remera,Kibagabaga,Commercial,3800,2022-08-21,ACTIVE,2023-11-06,42320960,Assessor_C,2024-01-13,Owner_077,Donation,None,
+P111,Owner_111,NID1000111,1959-01-20,+250787922210,Gasabo,Kimironko,Kimisagara,Industrial,6736,2019-04-17,ACTIVE,2020-01-12,37154072,Assessor_D,,,,None,
+P112,Owner_112,NID1000112,1956-10-07,+250784030643,Kicukiro,Gisozi,Biryogo,Residential,2568,2017-06-18,ACTIVE,2018-06-24,20438055,Assessor_A,,,,None,
+P113,Owner_113,NID1000113,1999-03-24,+250782977104,Huye,Kacyiru,Gikondo,Residential,4035,2017-10-01,ACTIVE,2018-10-19,38844775,Assessor_B,,,,None,
+P114,Owner_114,NID1000114,1962-09-12,+250784597319,Muhanga,Niboye,Niboye,Residential,6115,2018-03-24,ACTIVE,2019-01-14,27678350,Assessor_C,,,,None,
+P115,Owner_115,NID1000115,1992-07-16,+250782064753,Musanze,Gikondo,Gatenga,Agricultural,1778,2017-05-25,ACTIVE,2018-08-25,29743035,Assessor_D,2018-05-09,Owner_019,Court Order,None,
+P116,Owner_116,NID1000116,1959-03-18,+250784621722,Rubavu,Gitega,Gitega,Agricultural,6840,2015-02-06,ACTIVE,2016-04-02,37296953,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P117,Owner_117,NID1000117,1996-01-24,+250781750954,Rusizi,Gatenga,Remera,Commercial,2208,2020-05-14,PENDING,2021-06-10,23781468,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P118,Owner_118,NID1000118,1982-10-26,+250785161480,Rwamagana,Kinamba,Kacyiru,Commercial,7946,2021-06-03,PENDING,2022-03-27,3841710,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P119,Owner_119,NID1000119,1965-03-04,+250784791072,Kayonza,Nyarugenge,Kamatamu,Industrial,2616,2017-08-15,INACTIVE,2018-09-21,19774000,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P120,Owner_120,NID1000120,1975-08-12,+250786206914,Nyarugenge,Remera,Kibagabaga,Residential,2991,2023-04-06,ACTIVE,2024-03-02,19815299,Assessor_A,2025-10-13,Owner_003,Sale,None,
+P121,Owner_121,NID1000121,1958-03-19,+250781868893,Gasabo,Kimironko,Kimisagara,Residential,4116,2019-04-16,ACTIVE,2020-04-11,13810854,Assessor_B,,,,None,
+P122,Owner_122,NID1000122,1972-09-15,+250787938884,Kicukiro,Gisozi,Biryogo,Residential,4020,2018-04-01,ACTIVE,2019-09-10,16631962,Assessor_C,,,,None,
+P123,Owner_123,NID1000123,1978-11-08,+250788527123,Huye,Kacyiru,Gikondo,Agricultural,6036,2018-06-27,ACTIVE,2019-01-04,11657522,Assessor_D,,,,None,
+P124,Owner_124,NID1000124,1985-06-02,+250788197161,Muhanga,Niboye,Niboye,Agricultural,8827,2016-09-24,ACTIVE,2017-01-03,11330216,Assessor_A,,,,None,
+P125,Owner_125,NID1000125,1991-03-23,+250782225062,Musanze,Gikondo,Gatenga,Commercial,4897,2014-03-13,ACTIVE,2015-09-07,34463363,Assessor_B,2016-05-06,Owner_071,Inheritance,None,
+P126,Owner_126,NID1000126,1995-07-01,+250782407057,Rubavu,Gitega,Gitega,Commercial,1957,2014-07-26,ACTIVE,2015-03-16,18345374,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P127,Owner_127,NID1000127,1977-11-04,+250785461817,Rusizi,Gatenga,Remera,Industrial,1723,2020-02-11,PENDING,2021-11-14,52584950,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P128,Owner_128,NID1000128,1986-04-17,+250782594433,Rwamagana,Kinamba,Kacyiru,Residential,5124,2020-07-04,PENDING,2021-05-25,13312929,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P129,Owner_129,NID1000129,1977-10-12,+250781250163,Kayonza,Nyarugenge,Kamatamu,Residential,596,2019-01-04,INACTIVE,2020-07-11,13564404,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P130,Owner_130,NID1000130,1993-07-12,+250781424242,Nyarugenge,Remera,Kibagabaga,Residential,4935,2018-10-24,ACTIVE,2019-09-15,48335309,Assessor_C,2019-08-04,Owner_074,Donation,None,
+P131,Owner_131,NID1000131,1959-06-13,+250781730735,Gasabo,Kimironko,Kimisagara,Agricultural,1650,2023-06-04,ACTIVE,2024-01-22,45934136,Assessor_D,,,,None,
+P132,Owner_132,NID1000132,1961-10-15,+250783900431,Kicukiro,Gisozi,Biryogo,Agricultural,8650,2015-11-15,ACTIVE,2016-10-20,38362196,Assessor_A,,,,None,
+P133,Owner_133,NID1000133,1992-08-10,+250788102444,Huye,Kacyiru,Gikondo,Commercial,4497,2018-02-04,ACTIVE,2019-01-08,38505141,Assessor_B,,,,None,
+P134,Owner_134,NID1000134,1997-11-09,+250789999877,Muhanga,Niboye,Niboye,Commercial,6388,2018-07-03,ACTIVE,2019-04-23,9191153,Assessor_C,,,,None,
+P135,Owner_135,NID1000135,1965-04-14,+250781219612,Musanze,Gikondo,Gatenga,Industrial,4471,2015-02-12,ACTIVE,2016-03-14,54472656,Assessor_D,2016-02-09,Owner_032,Court Order,None,
+P136,Owner_136,NID1000136,1987-05-04,+250782839126,Rubavu,Gitega,Gitega,Residential,1787,2016-10-20,ACTIVE,2017-11-16,24061881,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P137,Owner_137,NID1000137,1963-05-25,+250787056131,Rusizi,Gatenga,Remera,Residential,7110,2019-03-15,PENDING,2020-04-17,21252524,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P138,Owner_138,NID1000138,1975-11-11,+250789413885,Rwamagana,Kinamba,Kacyiru,Residential,7175,2020-01-20,PENDING,2021-10-16,14661426,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P139,Owner_139,NID1000139,1955-03-22,+250783366814,Kayonza,Nyarugenge,Kamatamu,Agricultural,2445,2022-08-07,INACTIVE,2023-07-10,35972953,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P140,Owner_140,NID1000140,1981-07-11,+250783748279,Nyarugenge,Remera,Kibagabaga,Agricultural,5288,2020-05-25,ACTIVE,2021-06-24,26092996,Assessor_A,2021-08-20,Owner_020,Sale,None,
+P141,Owner_141,NID1000141,1974-11-27,+250784625048,Gasabo,Kimironko,Kimisagara,Commercial,5954,2015-02-14,ACTIVE,2016-11-05,9602742,Assessor_B,,,,None,
+P142,Owner_142,NID1000142,1966-06-18,+250787954316,Kicukiro,Gisozi,Biryogo,Commercial,6840,2015-10-02,ACTIVE,2016-04-15,8446522,Assessor_C,,,,None,
+P143,Owner_143,NID1000143,1984-03-11,+250786218063,Huye,Kacyiru,Gikondo,Industrial,2685,2020-07-12,ACTIVE,2021-05-04,35199088,Assessor_D,,,,None,
+P144,Owner_144,NID1000144,1978-07-06,+250782505080,Muhanga,Niboye,Niboye,Residential,621,2014-03-23,ACTIVE,2015-02-07,35539276,Assessor_A,,,,None,
+P145,Owner_145,NID1000145,1996-11-20,+250785614167,Musanze,Gikondo,Gatenga,Residential,8165,2020-11-08,ACTIVE,2021-08-04,26879613,Assessor_B,2022-09-25,Owner_006,Inheritance,None,
+P146,Owner_146,NID1000146,1995-02-02,+250783323534,Rubavu,Gitega,Gitega,Residential,8554,2021-09-25,ACTIVE,2022-06-08,40915120,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P147,Owner_147,NID1000147,1988-03-10,+250786220439,Rusizi,Gatenga,Remera,Agricultural,3940,2018-05-12,PENDING,2019-06-22,21373459,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P148,Owner_148,NID1000148,1997-03-05,+250783757736,Rwamagana,Kinamba,Kacyiru,Agricultural,6010,2023-08-09,PENDING,2024-10-27,34198697,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P149,Owner_149,NID1000149,1959-08-09,+250787124167,Kayonza,Nyarugenge,Kamatamu,Commercial,2252,2022-03-22,INACTIVE,2023-01-12,34149027,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P150,Owner_150,NID1000150,1998-09-06,+250783940631,Nyarugenge,Remera,Kibagabaga,Commercial,6993,2020-10-15,ACTIVE,2021-09-14,34192247,Assessor_C,2021-11-24,Owner_112,Donation,None,
+P151,Owner_151,NID1000151,1981-01-03,+250787997700,Gasabo,Kimironko,Kimisagara,Industrial,6344,2016-09-06,ACTIVE,2017-08-13,31064334,Assessor_D,,,,None,
+P152,Owner_152,NID1000152,1958-04-24,+250786319598,Kicukiro,Gisozi,Biryogo,Residential,8319,2021-05-03,ACTIVE,2022-04-22,9864453,Assessor_A,,,,None,
+P153,Owner_153,NID1000153,1957-03-01,+250784681900,Huye,Kacyiru,Gikondo,Residential,4577,2014-08-18,ACTIVE,2015-06-04,41368752,Assessor_B,,,,None,
+P154,Owner_154,NID1000154,1988-07-15,+250783366322,Muhanga,Niboye,Niboye,Residential,1838,2020-03-23,ACTIVE,2021-03-12,36046525,Assessor_C,,,,None,
+P155,Owner_155,NID1000155,1957-04-09,+250787565365,Musanze,Gikondo,Gatenga,Agricultural,8211,2014-02-22,ACTIVE,2015-07-20,6480553,Assessor_D,2016-05-14,Owner_112,Court Order,None,
+P156,Owner_156,NID1000156,1975-09-18,+250788093293,Rubavu,Gitega,Gitega,Agricultural,7467,2014-03-10,ACTIVE,2015-09-17,26690989,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P157,Owner_157,NID1000157,1990-07-22,+250783007489,Rusizi,Gatenga,Remera,Commercial,1984,2015-05-04,PENDING,2016-04-26,49710850,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P158,Owner_158,NID1000158,1984-05-09,+250782594169,Rwamagana,Kinamba,Kacyiru,Commercial,3039,2016-10-05,PENDING,2017-08-15,6297241,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P159,Owner_159,NID1000159,1978-03-04,+250788064665,Kayonza,Nyarugenge,Kamatamu,Industrial,8969,2018-06-09,INACTIVE,2019-01-06,51274487,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P160,Owner_160,NID1000160,1989-05-26,+250787333841,Nyarugenge,Remera,Kibagabaga,Residential,6093,2020-03-25,ACTIVE,2021-01-20,6994844,Assessor_A,2022-08-02,Owner_095,Sale,None,
+P161,Owner_161,NID1000161,1977-09-21,+250785372563,Gasabo,Kimironko,Kimisagara,Residential,1144,2014-05-02,ACTIVE,2015-07-27,27144065,Assessor_B,,,,None,
+P162,Owner_162,NID1000162,1962-11-09,+250784059220,Kicukiro,Gisozi,Biryogo,Residential,379,2018-09-25,ACTIVE,2019-11-26,36900008,Assessor_C,,,,None,
+P163,Owner_163,NID1000163,1998-04-05,+250784267206,Huye,Kacyiru,Gikondo,Agricultural,3177,2021-08-09,ACTIVE,2022-06-19,10263394,Assessor_D,,,,None,
+P164,Owner_164,NID1000164,1999-10-25,+250782166222,Muhanga,Niboye,Niboye,Agricultural,4692,2021-08-03,ACTIVE,2022-04-18,33339572,Assessor_A,,,,None,
+P165,Owner_165,NID1000165,1999-03-14,+250785014861,Musanze,Gikondo,Gatenga,Commercial,2011,2022-09-05,ACTIVE,2023-02-03,14828455,Assessor_B,2023-02-09,Owner_028,Inheritance,None,
+P166,Owner_166,NID1000166,1971-06-05,+250789122057,Rubavu,Gitega,Gitega,Commercial,249,2019-06-08,ACTIVE,2020-02-25,20404190,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P167,Owner_167,NID1000167,1973-02-17,+250786214573,Rusizi,Gatenga,Remera,Industrial,3038,2017-09-21,PENDING,2018-08-13,15569976,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P168,Owner_168,NID1000168,1995-03-26,+250783110054,Rwamagana,Kinamba,Kacyiru,Residential,5298,2017-07-17,PENDING,2018-04-11,39830903,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P169,Owner_169,NID1000169,1972-03-10,+250781480180,Kayonza,Nyarugenge,Kamatamu,Residential,7605,2014-03-21,INACTIVE,2015-03-20,4079545,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P170,Owner_170,NID1000170,1993-03-14,+250785732519,Nyarugenge,Remera,Kibagabaga,Residential,6229,2020-04-15,ACTIVE,2021-01-01,54982673,Assessor_C,2021-04-20,Owner_037,Donation,None,
+P171,Owner_171,NID1000171,1996-11-02,+250781106927,Gasabo,Kimironko,Kimisagara,Agricultural,6034,2016-04-03,ACTIVE,2017-09-02,47231720,Assessor_D,,,,None,
+P172,Owner_172,NID1000172,1974-06-24,+250788595979,Kicukiro,Gisozi,Biryogo,Agricultural,5019,2015-09-13,ACTIVE,2016-06-07,45746163,Assessor_A,,,,None,
+P173,Owner_173,NID1000173,1992-05-02,+250786761133,Huye,Kacyiru,Gikondo,Commercial,8536,2016-01-19,ACTIVE,2017-09-04,53802786,Assessor_B,,,,None,
+P174,Owner_174,NID1000174,1972-09-04,+250784139586,Muhanga,Niboye,Niboye,Commercial,6212,2015-05-11,ACTIVE,2016-08-24,53420250,Assessor_C,,,,None,
+P175,Owner_175,NID1000175,1977-09-01,+250781319854,Musanze,Gikondo,Gatenga,Industrial,7508,2021-09-01,ACTIVE,2022-08-14,33411150,Assessor_D,2023-11-02,Owner_045,Court Order,None,
+P176,Owner_176,NID1000176,1978-06-12,+250786930168,Rubavu,Gitega,Gitega,Residential,5931,2018-06-23,ACTIVE,2019-06-02,28680979,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P177,Owner_177,NID1000177,1956-09-11,+250784644889,Rusizi,Gatenga,Remera,Residential,6714,2020-07-18,PENDING,2021-06-02,53375075,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P178,Owner_178,NID1000178,1973-04-19,+250789053087,Rwamagana,Kinamba,Kacyiru,Residential,5071,2019-08-24,PENDING,2020-06-04,11041335,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P179,Owner_179,NID1000179,1969-05-13,+250787486620,Kayonza,Nyarugenge,Kamatamu,Agricultural,775,2021-04-27,INACTIVE,2022-10-11,25538270,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P180,Owner_180,NID1000180,1960-07-21,+250785454775,Nyarugenge,Remera,Kibagabaga,Agricultural,6656,2021-09-26,ACTIVE,2022-05-08,47043767,Assessor_A,2022-11-20,Owner_142,Sale,None,
+P181,Owner_181,NID1000181,1971-11-26,+250787865575,Gasabo,Kimironko,Kimisagara,Commercial,1610,2016-10-20,ACTIVE,2017-02-12,23447278,Assessor_B,,,,None,
+P182,Owner_182,NID1000182,1963-03-12,+250784464112,Kicukiro,Gisozi,Biryogo,Commercial,2328,2015-04-19,ACTIVE,2016-07-16,31777664,Assessor_C,,,,None,
+P183,Owner_183,NID1000183,1960-10-04,+250788579027,Huye,Kacyiru,Gikondo,Industrial,290,2022-06-14,ACTIVE,2023-06-13,36591236,Assessor_D,,,,None,
+P184,Owner_184,NID1000184,1975-01-10,+250789551957,Muhanga,Niboye,Niboye,Residential,8953,2023-08-02,ACTIVE,2024-01-11,6635854,Assessor_A,,,,None,
+P185,Owner_185,NID1000185,1996-06-11,+250781666449,Musanze,Gikondo,Gatenga,Residential,2366,2023-06-19,ACTIVE,2024-03-16,9502394,Assessor_B,2025-02-27,Owner_035,Inheritance,None,
+P186,Owner_186,NID1000186,1989-03-12,+250787871119,Rubavu,Gitega,Gitega,Residential,8380,2018-05-14,ACTIVE,2019-05-12,38826927,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P187,Owner_187,NID1000187,1997-06-03,+250787590148,Rusizi,Gatenga,Remera,Agricultural,1895,2019-08-27,PENDING,2020-08-25,21248613,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P188,Owner_188,NID1000188,1969-07-16,+250789330712,Rwamagana,Kinamba,Kacyiru,Agricultural,2937,2022-05-03,PENDING,2023-02-13,54408822,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P189,Owner_189,NID1000189,1968-10-14,+250784432926,Kayonza,Nyarugenge,Kamatamu,Commercial,1711,2014-01-02,INACTIVE,2015-10-01,24981107,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P190,Owner_190,NID1000190,1995-09-01,+250783441200,Nyarugenge,Remera,Kibagabaga,Commercial,6212,2017-09-15,ACTIVE,2018-03-01,53819295,Assessor_C,2019-07-20,Owner_172,Donation,None,
+P191,Owner_191,NID1000191,1966-07-18,+250785528118,Gasabo,Kimironko,Kimisagara,Industrial,420,2019-06-06,ACTIVE,2020-11-12,32787005,Assessor_D,,,,None,
+P192,Owner_192,NID1000192,1955-01-25,+250787700911,Kicukiro,Gisozi,Biryogo,Residential,4742,2018-02-19,ACTIVE,2019-02-14,22662103,Assessor_A,,,,None,
+P193,Owner_193,NID1000193,1970-01-14,+250789825610,Huye,Kacyiru,Gikondo,Residential,5104,2019-01-21,ACTIVE,2020-01-05,3682962,Assessor_B,,,,None,
+P194,Owner_194,NID1000194,1999-04-21,+250785542050,Muhanga,Niboye,Niboye,Residential,585,2014-03-10,ACTIVE,2015-03-18,46630880,Assessor_C,,,,None,
+P195,Owner_195,NID1000195,1980-06-06,+250789240408,Musanze,Gikondo,Gatenga,Agricultural,6169,2020-03-11,ACTIVE,2021-09-07,17646325,Assessor_D,2022-04-10,Owner_194,Court Order,None,
+P196,Owner_196,NID1000196,1981-10-11,+250783184214,Rubavu,Gitega,Gitega,Agricultural,3733,2022-04-22,ACTIVE,2023-06-07,30490318,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P197,Owner_197,NID1000197,1961-05-05,+250781201407,Rusizi,Gatenga,Remera,Commercial,6918,2016-03-12,PENDING,2017-03-06,16474226,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P198,Owner_198,NID1000198,1993-10-13,+250782926945,Rwamagana,Kinamba,Kacyiru,Commercial,6374,2015-03-15,PENDING,2016-06-21,6011460,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P199,Owner_199,NID1000199,1982-02-06,+250784432755,Kayonza,Nyarugenge,Kamatamu,Industrial,384,2016-11-21,INACTIVE,2017-03-26,21782030,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P200,Owner_200,NID1000200,1983-05-16,+250781070089,Nyarugenge,Remera,Kibagabaga,Residential,354,2023-06-09,ACTIVE,2024-08-17,31314368,Assessor_A,2025-01-27,Owner_062,Sale,None,
+P201,Owner_201,NID1000201,1958-07-10,+250786639976,Gasabo,Kimironko,Kimisagara,Residential,323,2019-02-01,ACTIVE,2020-06-13,24173790,Assessor_B,,,,None,
+P202,Owner_202,NID1000202,1975-06-15,+250788526057,Kicukiro,Gisozi,Biryogo,Residential,491,2022-01-05,ACTIVE,2023-04-04,19180229,Assessor_C,,,,None,
+P203,Owner_203,NID1000203,1989-04-23,+250784118136,Huye,Kacyiru,Gikondo,Agricultural,5342,2016-11-05,ACTIVE,2017-03-23,11854143,Assessor_D,,,,None,
+P204,Owner_204,NID1000204,1989-10-16,+250783563633,Muhanga,Niboye,Niboye,Agricultural,4285,2017-10-20,ACTIVE,2018-05-02,14449550,Assessor_A,,,,None,
+P205,Owner_205,NID1000205,1967-01-21,+250789197260,Musanze,Gikondo,Gatenga,Commercial,1631,2017-06-20,ACTIVE,2018-09-05,11696745,Assessor_B,2018-05-25,Owner_118,Inheritance,None,
+P206,Owner_206,NID1000206,1961-04-24,+250789586475,Rubavu,Gitega,Gitega,Commercial,761,2020-02-13,ACTIVE,2021-08-09,21527031,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P207,Owner_207,NID1000207,1972-09-10,+250789316055,Rusizi,Gatenga,Remera,Industrial,3397,2018-02-05,PENDING,2019-08-11,33632725,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P208,Owner_208,NID1000208,1982-10-09,+250788935750,Rwamagana,Kinamba,Kacyiru,Residential,7956,2022-03-02,PENDING,2023-07-21,15423766,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P209,Owner_209,NID1000209,1984-08-01,+250782918865,Kayonza,Nyarugenge,Kamatamu,Residential,4312,2018-01-24,INACTIVE,2019-03-23,32034752,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P210,Owner_210,NID1000210,1988-06-11,+250784786462,Nyarugenge,Remera,Kibagabaga,Residential,3158,2016-01-02,ACTIVE,2017-03-27,47545089,Assessor_C,2017-03-23,Owner_106,Donation,None,
+P211,Owner_211,NID1000211,1976-01-27,+250789410504,Gasabo,Kimironko,Kimisagara,Agricultural,2180,2021-04-11,ACTIVE,2022-06-08,17865457,Assessor_D,,,,None,
+P212,Owner_212,NID1000212,1963-09-24,+250785882471,Kicukiro,Gisozi,Biryogo,Agricultural,3630,2016-04-13,ACTIVE,2017-09-07,15527806,Assessor_A,,,,None,
+P213,Owner_213,NID1000213,1970-08-23,+250786884750,Huye,Kacyiru,Gikondo,Commercial,5655,2020-06-11,ACTIVE,2021-05-24,44306946,Assessor_B,,,,None,
+P214,Owner_214,NID1000214,1997-03-20,+250787596225,Muhanga,Niboye,Niboye,Commercial,7894,2017-01-05,ACTIVE,2018-01-25,29101288,Assessor_C,,,,None,
+P215,Owner_215,NID1000215,1967-10-10,+250787736824,Musanze,Gikondo,Gatenga,Industrial,1547,2022-08-21,ACTIVE,2023-08-20,54463422,Assessor_D,2023-08-20,Owner_109,Court Order,None,
+P216,Owner_216,NID1000216,1963-01-08,+250784631266,Rubavu,Gitega,Gitega,Residential,4934,2014-09-14,ACTIVE,2015-10-10,10691788,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P217,Owner_217,NID1000217,1978-05-17,+250785733631,Rusizi,Gatenga,Remera,Residential,619,2015-10-15,PENDING,2016-10-23,27872281,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P218,Owner_218,NID1000218,1975-04-12,+250781813823,Rwamagana,Kinamba,Kacyiru,Residential,1399,2020-04-16,PENDING,2021-07-15,53054376,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P219,Owner_219,NID1000219,1975-02-24,+250789636234,Kayonza,Nyarugenge,Kamatamu,Agricultural,3376,2018-09-07,INACTIVE,2019-04-03,20656997,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P220,Owner_220,NID1000220,1985-02-22,+250784240468,Nyarugenge,Remera,Kibagabaga,Agricultural,3395,2023-11-15,ACTIVE,2024-07-02,8938744,Assessor_A,2025-02-22,Owner_027,Sale,None,
+P221,Owner_221,NID1000221,1966-09-14,+250789694026,Gasabo,Kimironko,Kimisagara,Commercial,6175,2022-01-02,ACTIVE,2023-08-22,50522764,Assessor_B,,,,None,
+P222,Owner_222,NID1000222,1955-03-03,+250781935640,Kicukiro,Gisozi,Biryogo,Commercial,7918,2018-05-26,ACTIVE,2019-07-19,18226898,Assessor_C,,,,None,
+P223,Owner_223,NID1000223,1970-03-23,+250783288502,Huye,Kacyiru,Gikondo,Industrial,8859,2016-10-03,ACTIVE,2017-09-03,20334043,Assessor_D,,,,None,
+P224,Owner_224,NID1000224,1988-01-24,+250787012781,Muhanga,Niboye,Niboye,Residential,7066,2017-08-14,ACTIVE,2018-09-05,30482741,Assessor_A,,,,None,
+P225,Owner_225,NID1000225,1963-04-16,+250782771071,Musanze,Gikondo,Gatenga,Residential,7912,2014-09-02,ACTIVE,2015-07-17,13756907,Assessor_B,2015-05-23,Owner_033,Inheritance,None,
+P226,Owner_226,NID1000226,1987-09-17,+250788179247,Rubavu,Gitega,Gitega,Residential,4487,2019-07-12,ACTIVE,2020-05-14,44189773,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P227,Owner_227,NID1000227,1995-06-04,+250782736412,Rusizi,Gatenga,Remera,Agricultural,3043,2020-03-14,PENDING,2021-10-23,5095654,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P228,Owner_228,NID1000228,1972-07-25,+250784535280,Rwamagana,Kinamba,Kacyiru,Agricultural,6889,2022-10-17,PENDING,2023-01-23,30022511,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P229,Owner_229,NID1000229,1968-03-21,+250783106483,Kayonza,Nyarugenge,Kamatamu,Commercial,400,2023-02-27,INACTIVE,2024-05-24,34195615,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P230,Owner_230,NID1000230,1984-06-25,+250783949227,Nyarugenge,Remera,Kibagabaga,Commercial,4439,2021-02-15,ACTIVE,2022-04-20,53723580,Assessor_C,2023-02-20,Owner_189,Donation,None,
+P231,Owner_231,NID1000231,1957-10-14,+250789405619,Gasabo,Kimironko,Kimisagara,Industrial,1989,2022-03-14,ACTIVE,2023-08-22,11235147,Assessor_D,,,,None,
+P232,Owner_232,NID1000232,1973-06-15,+250786142738,Kicukiro,Gisozi,Biryogo,Residential,8224,2021-09-14,ACTIVE,2022-05-21,15855051,Assessor_A,,,,None,
+P233,Owner_233,NID1000233,1971-09-07,+250787947719,Huye,Kacyiru,Gikondo,Residential,1027,2017-01-27,ACTIVE,2018-05-20,20755763,Assessor_B,,,,None,
+P234,Owner_234,NID1000234,1997-07-13,+250786270543,Muhanga,Niboye,Niboye,Residential,2519,2022-01-13,ACTIVE,2023-05-25,45138266,Assessor_C,,,,None,
+P235,Owner_235,NID1000235,1976-11-03,+250782248392,Musanze,Gikondo,Gatenga,Agricultural,8632,2015-03-14,ACTIVE,2016-02-11,42196221,Assessor_D,2017-05-07,Owner_172,Court Order,None,
+P236,Owner_236,NID1000236,1979-04-12,+250782847576,Rubavu,Gitega,Gitega,Agricultural,6799,2019-07-06,ACTIVE,2020-08-26,38197549,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P237,Owner_237,NID1000237,1957-11-26,+250789259624,Rusizi,Gatenga,Remera,Commercial,7427,2023-04-20,PENDING,2024-07-14,22180458,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P238,Owner_238,NID1000238,1960-03-09,+250781730217,Rwamagana,Kinamba,Kacyiru,Commercial,6723,2017-03-05,PENDING,2018-02-10,22433032,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P239,Owner_239,NID1000239,1990-06-16,+250783800566,Kayonza,Nyarugenge,Kamatamu,Industrial,4464,2021-10-20,INACTIVE,2022-05-24,42113172,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P240,Owner_240,NID1000240,1965-11-18,+250789723140,Nyarugenge,Remera,Kibagabaga,Residential,7453,2022-10-13,ACTIVE,2023-03-23,48457107,Assessor_A,2024-09-19,Owner_191,Sale,None,
+P241,Owner_241,NID1000241,1990-08-20,+250787382365,Gasabo,Kimironko,Kimisagara,Residential,4484,2023-02-14,ACTIVE,2024-04-05,36428910,Assessor_B,,,,None,
+P242,Owner_242,NID1000242,1966-09-24,+250781286905,Kicukiro,Gisozi,Biryogo,Residential,2643,2014-10-07,ACTIVE,2015-11-16,34982065,Assessor_C,,,,None,
+P243,Owner_243,NID1000243,1984-09-18,+250789513533,Huye,Kacyiru,Gikondo,Agricultural,4009,2014-09-10,ACTIVE,2015-04-21,17444716,Assessor_D,,,,None,
+P244,Owner_244,NID1000244,1993-09-07,+250784007988,Muhanga,Niboye,Niboye,Agricultural,2076,2023-10-26,ACTIVE,2024-10-13,43882740,Assessor_A,,,,None,
+P245,Owner_245,NID1000245,1965-07-17,+250782622725,Musanze,Gikondo,Gatenga,Commercial,3641,2018-04-11,ACTIVE,2019-07-02,10007312,Assessor_B,2019-09-19,Owner_114,Inheritance,None,
+P246,Owner_246,NID1000246,1971-11-04,+250782462019,Rubavu,Gitega,Gitega,Commercial,1043,2018-09-14,ACTIVE,2019-05-09,46975458,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P247,Owner_247,NID1000247,1955-05-04,+250784167045,Rusizi,Gatenga,Remera,Industrial,4408,2015-04-23,PENDING,2016-08-17,25705592,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P248,Owner_248,NID1000248,1962-10-14,+250782972475,Rwamagana,Kinamba,Kacyiru,Residential,4545,2021-09-16,PENDING,2022-07-11,34714221,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P249,Owner_249,NID1000249,1968-03-24,+250787766962,Kayonza,Nyarugenge,Kamatamu,Residential,6820,2023-06-12,INACTIVE,2024-01-04,12253432,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P250,Owner_250,NID1000250,1990-02-13,+250783077612,Nyarugenge,Remera,Kibagabaga,Residential,2828,2016-10-16,ACTIVE,2017-03-03,18678293,Assessor_C,2017-07-13,Owner_195,Donation,None,
+P251,Owner_251,NID1000251,1970-07-04,+250788813963,Gasabo,Kimironko,Kimisagara,Agricultural,5909,2017-10-24,ACTIVE,2018-05-02,7259761,Assessor_D,,,,None,
+P252,Owner_252,NID1000252,1973-04-03,+250789636969,Kicukiro,Gisozi,Biryogo,Agricultural,5927,2020-09-23,ACTIVE,2021-06-14,23166005,Assessor_A,,,,None,
+P253,Owner_253,NID1000253,1985-01-02,+250787494590,Huye,Kacyiru,Gikondo,Commercial,4833,2017-06-10,ACTIVE,2018-02-22,29235105,Assessor_B,,,,None,
+P254,Owner_254,NID1000254,1961-04-22,+250786614276,Muhanga,Niboye,Niboye,Commercial,7876,2018-03-05,ACTIVE,2019-01-05,9143872,Assessor_C,,,,None,
+P255,Owner_255,NID1000255,1955-08-03,+250788833345,Musanze,Gikondo,Gatenga,Industrial,3085,2017-04-08,ACTIVE,2018-01-23,38357281,Assessor_D,2018-04-25,Owner_053,Court Order,None,
+P256,Owner_256,NID1000256,1976-07-07,+250784554365,Rubavu,Gitega,Gitega,Residential,3791,2017-01-04,ACTIVE,2018-02-18,34027890,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P257,Owner_257,NID1000257,1974-01-24,+250785953757,Rusizi,Gatenga,Remera,Residential,7672,2016-01-12,PENDING,2017-06-08,21160475,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P258,Owner_258,NID1000258,1983-07-06,+250789271764,Rwamagana,Kinamba,Kacyiru,Residential,8952,2019-06-03,PENDING,2020-05-01,10466811,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P259,Owner_259,NID1000259,1963-04-03,+250783553307,Kayonza,Nyarugenge,Kamatamu,Agricultural,2329,2021-06-19,INACTIVE,2022-03-08,7547277,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P260,Owner_260,NID1000260,1995-03-05,+250785457307,Nyarugenge,Remera,Kibagabaga,Agricultural,5751,2022-02-14,ACTIVE,2023-06-21,44158354,Assessor_A,2023-03-25,Owner_197,Sale,None,
+P261,Owner_261,NID1000261,1978-01-10,+250787042869,Gasabo,Kimironko,Kimisagara,Commercial,8507,2017-11-12,ACTIVE,2018-11-02,40239882,Assessor_B,,,,None,
+P262,Owner_262,NID1000262,1973-02-16,+250787557997,Kicukiro,Gisozi,Biryogo,Commercial,2418,2016-08-12,ACTIVE,2017-08-01,49398921,Assessor_C,,,,None,
+P263,Owner_263,NID1000263,1961-02-05,+250783752044,Huye,Kacyiru,Gikondo,Industrial,8004,2022-08-27,ACTIVE,2023-09-22,30313579,Assessor_D,,,,None,
+P264,Owner_264,NID1000264,1967-08-04,+250785442123,Muhanga,Niboye,Niboye,Residential,5005,2020-06-27,ACTIVE,2021-08-15,17368674,Assessor_A,,,,None,
+P265,Owner_265,NID1000265,1990-06-24,+250789344275,Musanze,Gikondo,Gatenga,Residential,4252,2015-07-10,ACTIVE,2016-09-01,5693953,Assessor_B,2016-02-05,Owner_036,Inheritance,None,
+P266,Owner_266,NID1000266,1999-05-20,+250782122516,Rubavu,Gitega,Gitega,Residential,342,2020-01-21,ACTIVE,2021-02-26,11766408,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P267,Owner_267,NID1000267,1974-05-13,+250784900286,Rusizi,Gatenga,Remera,Agricultural,3778,2022-05-07,PENDING,2023-07-17,21129732,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P268,Owner_268,NID1000268,1963-11-24,+250789223973,Rwamagana,Kinamba,Kacyiru,Agricultural,5141,2016-10-25,PENDING,2017-09-16,53526522,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P269,Owner_269,NID1000269,1964-03-18,+250782585624,Kayonza,Nyarugenge,Kamatamu,Commercial,8358,2014-08-09,INACTIVE,2015-02-06,31072220,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P270,Owner_270,NID1000270,1959-03-20,+250784569111,Nyarugenge,Remera,Kibagabaga,Commercial,1742,2021-03-03,ACTIVE,2022-01-14,46106326,Assessor_C,2022-08-18,Owner_195,Donation,None,
+P271,Owner_271,NID1000271,1982-07-17,+250788506415,Gasabo,Kimironko,Kimisagara,Industrial,869,2021-06-11,ACTIVE,2022-08-11,5356798,Assessor_D,,,,None,
+P272,Owner_272,NID1000272,1977-10-19,+250787674178,Kicukiro,Gisozi,Biryogo,Residential,6003,2016-05-17,ACTIVE,2017-07-21,48313700,Assessor_A,,,,None,
+P273,Owner_273,NID1000273,1985-01-26,+250781489300,Huye,Kacyiru,Gikondo,Residential,8757,2017-10-26,ACTIVE,2018-08-15,41760855,Assessor_B,,,,None,
+P274,Owner_274,NID1000274,1980-05-07,+250782946571,Muhanga,Niboye,Niboye,Residential,6292,2021-07-23,ACTIVE,2022-03-02,10943494,Assessor_C,,,,None,
+P275,Owner_275,NID1000275,1959-01-12,+250785631222,Musanze,Gikondo,Gatenga,Agricultural,4415,2019-09-01,ACTIVE,2020-03-07,46702006,Assessor_D,2021-10-11,Owner_052,Court Order,None,
+P276,Owner_276,NID1000276,1982-09-03,+250784816650,Rubavu,Gitega,Gitega,Agricultural,6397,2014-07-17,ACTIVE,2015-06-05,33842460,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P277,Owner_277,NID1000277,1995-07-01,+250787283802,Rusizi,Gatenga,Remera,Commercial,7779,2017-07-03,PENDING,2018-01-23,12011314,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P278,Owner_278,NID1000278,1975-07-07,+250788484804,Rwamagana,Kinamba,Kacyiru,Commercial,5873,2016-07-09,PENDING,2017-02-20,23912463,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P279,Owner_279,NID1000279,1971-03-25,+250783448604,Kayonza,Nyarugenge,Kamatamu,Industrial,7752,2017-10-11,INACTIVE,2018-09-25,48641723,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P280,Owner_280,NID1000280,1994-07-14,+250782376827,Nyarugenge,Remera,Kibagabaga,Residential,8373,2018-06-15,ACTIVE,2019-05-18,5183778,Assessor_A,2019-02-03,Owner_236,Sale,None,
+P281,Owner_281,NID1000281,1960-04-21,+250788626594,Gasabo,Kimironko,Kimisagara,Residential,8937,2023-04-10,ACTIVE,2024-05-05,29347328,Assessor_B,,,,None,
+P282,Owner_282,NID1000282,1976-05-19,+250787781456,Kicukiro,Gisozi,Biryogo,Residential,5405,2015-03-12,ACTIVE,2016-03-01,18868899,Assessor_C,,,,None,
+P283,Owner_283,NID1000283,1966-07-15,+250784342255,Huye,Kacyiru,Gikondo,Agricultural,7479,2015-04-20,ACTIVE,2016-11-23,40026738,Assessor_D,,,,None,
+P284,Owner_284,NID1000284,1989-08-23,+250781757209,Muhanga,Niboye,Niboye,Agricultural,5890,2020-09-24,ACTIVE,2021-08-08,10702089,Assessor_A,,,,None,
+P285,Owner_285,NID1000285,1999-03-02,+250785883574,Musanze,Gikondo,Gatenga,Commercial,192,2016-07-16,ACTIVE,2017-05-22,17713064,Assessor_B,2018-03-05,Owner_189,Inheritance,None,
+P286,Owner_286,NID1000286,1991-04-14,+250786140327,Rubavu,Gitega,Gitega,Commercial,3979,2014-10-07,ACTIVE,2015-11-18,32830985,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P287,Owner_287,NID1000287,1994-01-08,+250788903186,Rusizi,Gatenga,Remera,Industrial,6155,2023-01-17,PENDING,2024-04-12,50233252,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P288,Owner_288,NID1000288,1959-10-02,+250789389131,Rwamagana,Kinamba,Kacyiru,Residential,4878,2021-02-19,PENDING,2022-07-09,18834395,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P289,Owner_289,NID1000289,1966-03-08,+250781419377,Kayonza,Nyarugenge,Kamatamu,Residential,4016,2018-05-24,INACTIVE,2019-05-04,21776718,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P290,Owner_290,NID1000290,1977-04-09,+250787500552,Nyarugenge,Remera,Kibagabaga,Residential,7463,2015-09-19,ACTIVE,2016-11-20,54337485,Assessor_C,2017-05-24,Owner_006,Donation,None,
+P291,Owner_291,NID1000291,1999-10-24,+250784898844,Gasabo,Kimironko,Kimisagara,Agricultural,5611,2016-04-22,ACTIVE,2017-01-18,23179612,Assessor_D,,,,None,
+P292,Owner_292,NID1000292,1977-01-01,+250786830617,Kicukiro,Gisozi,Biryogo,Agricultural,8901,2021-06-21,ACTIVE,2022-08-05,54549972,Assessor_A,,,,None,
+P293,Owner_293,NID1000293,1965-06-24,+250783634627,Huye,Kacyiru,Gikondo,Commercial,4614,2022-08-11,ACTIVE,2023-06-01,41122964,Assessor_B,,,,None,
+P294,Owner_294,NID1000294,1957-07-07,+250781737167,Muhanga,Niboye,Niboye,Commercial,6964,2017-07-20,ACTIVE,2018-03-03,23831695,Assessor_C,,,,None,
+P295,Owner_295,NID1000295,1986-01-23,+250789210083,Musanze,Gikondo,Gatenga,Industrial,5841,2017-02-12,ACTIVE,2018-01-13,30942401,Assessor_D,2019-03-05,Owner_022,Court Order,None,
+P296,Owner_296,NID1000296,1993-10-17,+250788264370,Rubavu,Gitega,Gitega,Residential,6152,2015-06-20,ACTIVE,2016-10-09,18357840,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P297,Owner_297,NID1000297,1976-08-15,+250781284989,Rusizi,Gatenga,Remera,Residential,522,2016-08-23,PENDING,2017-08-21,51162156,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P298,Owner_298,NID1000298,1969-10-07,+250789859777,Rwamagana,Kinamba,Kacyiru,Residential,7236,2017-06-01,PENDING,2018-10-19,48968630,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P299,Owner_299,NID1000299,1971-07-01,+250786943550,Kayonza,Nyarugenge,Kamatamu,Agricultural,7227,2018-11-08,INACTIVE,2019-02-20,33082490,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P300,Owner_300,NID1000300,1979-01-20,+250787283126,Nyarugenge,Remera,Kibagabaga,Agricultural,8353,2021-05-01,ACTIVE,2022-08-03,14663359,Assessor_A,2022-06-19,Owner_220,Sale,None,
+P301,Owner_301,NID1000301,1999-02-07,+250781666468,Gasabo,Kimironko,Kimisagara,Commercial,1523,2022-06-21,ACTIVE,2023-10-07,20418741,Assessor_B,,,,None,
+P302,Owner_302,NID1000302,1987-02-19,+250783156732,Kicukiro,Gisozi,Biryogo,Commercial,2631,2023-09-14,ACTIVE,2024-02-02,45448111,Assessor_C,,,,None,
+P303,Owner_303,NID1000303,1982-06-02,+250781938670,Huye,Kacyiru,Gikondo,Industrial,7103,2018-08-16,ACTIVE,2019-11-22,11440778,Assessor_D,,,,None,
+P304,Owner_304,NID1000304,1969-08-01,+250783213310,Muhanga,Niboye,Niboye,Residential,1503,2022-03-02,ACTIVE,2023-03-06,32837898,Assessor_A,,,,None,
+P305,Owner_305,NID1000305,1994-10-22,+250783970540,Musanze,Gikondo,Gatenga,Residential,7280,2017-05-21,ACTIVE,2018-05-01,4410774,Assessor_B,2019-07-24,Owner_087,Inheritance,None,
+P306,Owner_306,NID1000306,1984-03-20,+250785384060,Rubavu,Gitega,Gitega,Residential,4574,2017-05-19,ACTIVE,2018-07-14,19801690,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P307,Owner_307,NID1000307,1973-10-12,+250785097678,Rusizi,Gatenga,Remera,Agricultural,1339,2022-01-23,PENDING,2023-04-22,48861112,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P308,Owner_308,NID1000308,1998-08-06,+250787206658,Rwamagana,Kinamba,Kacyiru,Agricultural,4440,2018-05-13,PENDING,2019-07-01,52691342,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P309,Owner_309,NID1000309,1968-07-08,+250781234014,Kayonza,Nyarugenge,Kamatamu,Commercial,6092,2018-09-20,INACTIVE,2019-07-09,49708268,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P310,Owner_310,NID1000310,1984-09-10,+250788932526,Nyarugenge,Remera,Kibagabaga,Commercial,8266,2014-07-15,ACTIVE,2015-01-16,17024371,Assessor_C,2015-09-24,Owner_170,Donation,None,
+P311,Owner_311,NID1000311,1963-11-24,+250788065913,Gasabo,Kimironko,Kimisagara,Industrial,1938,2020-02-25,ACTIVE,2021-11-10,40669073,Assessor_D,,,,None,
+P312,Owner_312,NID1000312,1993-11-25,+250784678179,Kicukiro,Gisozi,Biryogo,Residential,8388,2023-01-05,ACTIVE,2024-03-02,22791228,Assessor_A,,,,None,
+P313,Owner_313,NID1000313,1989-06-20,+250785141734,Huye,Kacyiru,Gikondo,Residential,587,2017-03-05,ACTIVE,2018-01-13,8745062,Assessor_B,,,,None,
+P314,Owner_314,NID1000314,1994-10-14,+250789191622,Muhanga,Niboye,Niboye,Residential,4083,2015-10-12,ACTIVE,2016-09-20,4525989,Assessor_C,,,,None,
+P315,Owner_315,NID1000315,1989-08-13,+250784591339,Musanze,Gikondo,Gatenga,Agricultural,8711,2015-03-20,ACTIVE,2016-08-07,47232261,Assessor_D,2016-05-16,Owner_102,Court Order,None,
+P316,Owner_316,NID1000316,1999-04-01,+250784538416,Rubavu,Gitega,Gitega,Agricultural,1698,2016-10-08,ACTIVE,2017-05-06,27203506,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P317,Owner_317,NID1000317,1962-04-09,+250781221619,Rusizi,Gatenga,Remera,Commercial,3132,2021-11-02,PENDING,2022-07-23,32458546,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P318,Owner_318,NID1000318,1990-07-06,+250786977115,Rwamagana,Kinamba,Kacyiru,Commercial,1452,2023-08-10,PENDING,2024-05-11,14941406,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P319,Owner_319,NID1000319,1991-01-16,+250783828340,Kayonza,Nyarugenge,Kamatamu,Industrial,2790,2020-08-02,INACTIVE,2021-11-17,33683380,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P320,Owner_320,NID1000320,1981-03-18,+250787048548,Nyarugenge,Remera,Kibagabaga,Residential,7554,2014-02-23,ACTIVE,2015-05-27,15980878,Assessor_A,2015-01-04,Owner_316,Sale,None,
+P321,Owner_321,NID1000321,1970-03-07,+250789495453,Gasabo,Kimironko,Kimisagara,Residential,8654,2014-09-05,ACTIVE,2015-01-07,52120796,Assessor_B,,,,None,
+P322,Owner_322,NID1000322,1973-06-05,+250785442030,Kicukiro,Gisozi,Biryogo,Residential,3943,2022-10-15,ACTIVE,2023-10-01,14842375,Assessor_C,,,,None,
+P323,Owner_323,NID1000323,1999-06-22,+250782746495,Huye,Kacyiru,Gikondo,Agricultural,7143,2023-01-07,ACTIVE,2024-07-15,24418340,Assessor_D,,,,None,
+P324,Owner_324,NID1000324,1974-01-14,+250782691626,Muhanga,Niboye,Niboye,Agricultural,6551,2022-03-02,ACTIVE,2023-03-02,28864824,Assessor_A,,,,None,
+P325,Owner_325,NID1000325,1960-09-27,+250785512743,Musanze,Gikondo,Gatenga,Commercial,8510,2020-10-08,ACTIVE,2021-01-13,30969344,Assessor_B,2022-05-17,Owner_094,Inheritance,None,
+P326,Owner_326,NID1000326,1968-04-07,+250782679232,Rubavu,Gitega,Gitega,Commercial,5152,2016-09-14,ACTIVE,2017-05-07,53533535,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P327,Owner_327,NID1000327,1960-02-13,+250783128385,Rusizi,Gatenga,Remera,Industrial,4195,2018-06-22,PENDING,2019-02-15,43260226,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P328,Owner_328,NID1000328,1981-10-21,+250784225914,Rwamagana,Kinamba,Kacyiru,Residential,6718,2023-08-15,PENDING,2024-04-07,19329982,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P329,Owner_329,NID1000329,1974-09-06,+250784783427,Kayonza,Nyarugenge,Kamatamu,Residential,6685,2019-04-16,INACTIVE,2020-05-04,20669865,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P330,Owner_330,NID1000330,1999-06-10,+250786130315,Nyarugenge,Remera,Kibagabaga,Residential,6620,2023-11-21,ACTIVE,2024-09-15,43419070,Assessor_C,2025-02-23,Owner_231,Donation,None,
+P331,Owner_331,NID1000331,1974-09-08,+250784792004,Gasabo,Kimironko,Kimisagara,Agricultural,3496,2019-11-01,ACTIVE,2020-04-20,26656933,Assessor_D,,,,None,
+P332,Owner_332,NID1000332,1955-04-15,+250788952763,Kicukiro,Gisozi,Biryogo,Agricultural,6913,2015-06-15,ACTIVE,2016-03-23,3933613,Assessor_A,,,,None,
+P333,Owner_333,NID1000333,1980-02-19,+250788386302,Huye,Kacyiru,Gikondo,Commercial,6821,2014-02-10,ACTIVE,2015-01-23,15525143,Assessor_B,,,,None,
+P334,Owner_334,NID1000334,1965-10-07,+250788601801,Muhanga,Niboye,Niboye,Commercial,5921,2014-04-25,ACTIVE,2015-10-23,28242216,Assessor_C,,,,None,
+P335,Owner_335,NID1000335,1990-07-25,+250789385363,Musanze,Gikondo,Gatenga,Industrial,1438,2022-05-05,ACTIVE,2023-06-22,46968217,Assessor_D,2024-10-26,Owner_132,Court Order,None,
+P336,Owner_336,NID1000336,1961-06-14,+250787768754,Rubavu,Gitega,Gitega,Residential,8995,2019-01-18,ACTIVE,2020-09-03,53539846,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P337,Owner_337,NID1000337,1967-11-11,+250782353741,Rusizi,Gatenga,Remera,Residential,6149,2018-03-02,PENDING,2019-02-16,27864964,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P338,Owner_338,NID1000338,1983-05-24,+250785269332,Rwamagana,Kinamba,Kacyiru,Residential,4685,2018-02-06,PENDING,2019-01-23,48311727,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P339,Owner_339,NID1000339,1984-01-19,+250784743697,Kayonza,Nyarugenge,Kamatamu,Agricultural,8640,2016-06-27,INACTIVE,2017-08-13,17401789,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P340,Owner_340,NID1000340,1961-11-03,+250782350293,Nyarugenge,Remera,Kibagabaga,Agricultural,4738,2021-06-27,ACTIVE,2022-02-03,9251862,Assessor_A,2022-07-18,Owner_045,Sale,None,
+P341,Owner_341,NID1000341,1979-10-24,+250788439072,Gasabo,Kimironko,Kimisagara,Commercial,4495,2022-10-15,ACTIVE,2023-06-13,51805000,Assessor_B,,,,None,
+P342,Owner_342,NID1000342,1989-02-20,+250788914968,Kicukiro,Gisozi,Biryogo,Commercial,4054,2023-09-05,ACTIVE,2024-11-08,25586098,Assessor_C,,,,None,
+P343,Owner_343,NID1000343,1973-07-23,+250789385972,Huye,Kacyiru,Gikondo,Industrial,8454,2023-04-05,ACTIVE,2024-07-25,49143930,Assessor_D,,,,None,
+P344,Owner_344,NID1000344,1986-01-26,+250788488793,Muhanga,Niboye,Niboye,Residential,5942,2020-06-21,ACTIVE,2021-11-11,54896370,Assessor_A,,,,None,
+P345,Owner_345,NID1000345,1997-06-21,+250785626369,Musanze,Gikondo,Gatenga,Residential,6208,2016-07-11,ACTIVE,2017-06-06,4402482,Assessor_B,2017-07-22,Owner_263,Inheritance,None,
+P346,Owner_346,NID1000346,1980-11-16,+250788271261,Rubavu,Gitega,Gitega,Residential,8038,2022-01-16,ACTIVE,2023-03-08,20362256,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P347,Owner_347,NID1000347,1986-01-15,+250788863011,Rusizi,Gatenga,Remera,Agricultural,7877,2019-08-25,PENDING,2020-05-19,10317382,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P348,Owner_348,NID1000348,1993-11-05,+250788037815,Rwamagana,Kinamba,Kacyiru,Agricultural,848,2021-01-12,PENDING,2022-02-19,14854140,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P349,Owner_349,NID1000349,1979-06-14,+250785224870,Kayonza,Nyarugenge,Kamatamu,Commercial,7767,2023-06-14,INACTIVE,2024-10-12,52104953,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P350,Owner_350,NID1000350,1973-09-20,+250789306298,Nyarugenge,Remera,Kibagabaga,Commercial,6464,2019-05-07,ACTIVE,2020-10-14,47854908,Assessor_C,2020-07-07,Owner_004,Donation,None,
+P351,Owner_351,NID1000351,1970-09-17,+250787557953,Gasabo,Kimironko,Kimisagara,Industrial,3207,2018-08-14,ACTIVE,2019-05-20,23304092,Assessor_D,,,,None,
+P352,Owner_352,NID1000352,1985-05-19,+250787998452,Kicukiro,Gisozi,Biryogo,Residential,4467,2017-08-24,ACTIVE,2018-01-25,45635299,Assessor_A,,,,None,
+P353,Owner_353,NID1000353,1977-09-05,+250781374108,Huye,Kacyiru,Gikondo,Residential,5659,2020-01-02,ACTIVE,2021-02-06,32545737,Assessor_B,,,,None,
+P354,Owner_354,NID1000354,1987-07-25,+250786107269,Muhanga,Niboye,Niboye,Residential,8509,2023-02-16,ACTIVE,2024-01-25,4454788,Assessor_C,,,,None,
+P355,Owner_355,NID1000355,1980-02-22,+250789258687,Musanze,Gikondo,Gatenga,Agricultural,7659,2020-08-07,ACTIVE,2021-04-06,31789966,Assessor_D,2022-11-09,Owner_060,Court Order,None,
+P356,Owner_356,NID1000356,1963-07-05,+250782095215,Rubavu,Gitega,Gitega,Agricultural,6340,2015-01-27,ACTIVE,2016-03-06,22785953,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P357,Owner_357,NID1000357,1975-11-22,+250781836131,Rusizi,Gatenga,Remera,Commercial,5505,2022-09-10,PENDING,2023-05-07,18871927,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P358,Owner_358,NID1000358,1956-04-08,+250783179165,Rwamagana,Kinamba,Kacyiru,Commercial,8131,2019-04-16,PENDING,2020-07-24,34656602,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P359,Owner_359,NID1000359,1984-02-07,+250789305193,Kayonza,Nyarugenge,Kamatamu,Industrial,7914,2019-01-13,INACTIVE,2020-03-23,30951419,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P360,Owner_360,NID1000360,1962-11-14,+250784943640,Nyarugenge,Remera,Kibagabaga,Residential,6891,2021-08-02,ACTIVE,2022-08-13,24136055,Assessor_A,2022-02-06,Owner_112,Sale,None,
+P361,Owner_361,NID1000361,1975-07-22,+250781838567,Gasabo,Kimironko,Kimisagara,Residential,6945,2022-09-06,ACTIVE,2023-07-07,31316114,Assessor_B,,,,None,
+P362,Owner_362,NID1000362,1999-08-27,+250784541698,Kicukiro,Gisozi,Biryogo,Residential,2811,2020-07-16,ACTIVE,2021-05-23,4333445,Assessor_C,,,,None,
+P363,Owner_363,NID1000363,1987-11-02,+250785901221,Huye,Kacyiru,Gikondo,Agricultural,2653,2018-09-23,ACTIVE,2019-09-11,4242439,Assessor_D,,,,None,
+P364,Owner_364,NID1000364,1994-09-02,+250786027866,Muhanga,Niboye,Niboye,Agricultural,657,2014-04-13,ACTIVE,2015-06-12,52640694,Assessor_A,,,,None,
+P365,Owner_365,NID1000365,1989-05-22,+250786684677,Musanze,Gikondo,Gatenga,Commercial,7672,2014-11-23,ACTIVE,2015-03-11,50977709,Assessor_B,2015-09-10,Owner_052,Inheritance,None,
+P366,Owner_366,NID1000366,1980-03-27,+250782459054,Rubavu,Gitega,Gitega,Commercial,2538,2015-01-16,ACTIVE,2016-02-25,47638589,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P367,Owner_367,NID1000367,1987-06-10,+250786947186,Rusizi,Gatenga,Remera,Industrial,2383,2021-11-06,PENDING,2022-05-24,17625100,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P368,Owner_368,NID1000368,1967-09-08,+250782423533,Rwamagana,Kinamba,Kacyiru,Residential,3960,2014-03-13,PENDING,2015-04-01,48726944,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P369,Owner_369,NID1000369,1994-01-08,+250786258362,Kayonza,Nyarugenge,Kamatamu,Residential,2406,2017-11-17,INACTIVE,2018-05-12,31260275,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P370,Owner_370,NID1000370,1992-09-05,+250783747301,Nyarugenge,Remera,Kibagabaga,Residential,8069,2022-04-22,ACTIVE,2023-06-13,37347731,Assessor_C,2024-03-13,Owner_117,Donation,None,
+P371,Owner_371,NID1000371,1989-08-05,+250784589892,Gasabo,Kimironko,Kimisagara,Agricultural,6911,2022-04-21,ACTIVE,2023-11-11,42583506,Assessor_D,,,,None,
+P372,Owner_372,NID1000372,1976-03-09,+250784835148,Kicukiro,Gisozi,Biryogo,Agricultural,7524,2018-07-19,ACTIVE,2019-07-14,30743749,Assessor_A,,,,None,
+P373,Owner_373,NID1000373,1969-03-13,+250787606964,Huye,Kacyiru,Gikondo,Commercial,6426,2016-10-22,ACTIVE,2017-11-21,29443007,Assessor_B,,,,None,
+P374,Owner_374,NID1000374,1965-08-16,+250787249881,Muhanga,Niboye,Niboye,Commercial,5603,2021-08-21,ACTIVE,2022-03-13,13583682,Assessor_C,,,,None,
+P375,Owner_375,NID1000375,1968-05-12,+250783080545,Musanze,Gikondo,Gatenga,Industrial,8191,2021-08-25,ACTIVE,2022-02-01,47445849,Assessor_D,2022-06-10,Owner_152,Court Order,None,
+P376,Owner_376,NID1000376,1998-05-08,+250785904120,Rubavu,Gitega,Gitega,Residential,5748,2021-11-19,ACTIVE,2022-05-27,24212754,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P377,Owner_377,NID1000377,1987-10-05,+250783766933,Rusizi,Gatenga,Remera,Residential,5911,2016-08-11,PENDING,2017-10-07,22824801,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P378,Owner_378,NID1000378,1971-08-09,+250786842143,Rwamagana,Kinamba,Kacyiru,Residential,3317,2014-11-19,PENDING,2015-04-16,47163319,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P379,Owner_379,NID1000379,1984-01-05,+250789109901,Kayonza,Nyarugenge,Kamatamu,Agricultural,2321,2021-02-20,INACTIVE,2022-11-15,6215075,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P380,Owner_380,NID1000380,1973-08-10,+250784672226,Nyarugenge,Remera,Kibagabaga,Agricultural,8535,2022-06-05,ACTIVE,2023-08-14,36632378,Assessor_A,2024-06-11,Owner_065,Sale,None,
+P381,Owner_381,NID1000381,1985-10-06,+250783929833,Gasabo,Kimironko,Kimisagara,Commercial,900,2022-04-24,ACTIVE,2023-03-20,17933667,Assessor_B,,,,None,
+P382,Owner_382,NID1000382,1973-11-22,+250782137118,Kicukiro,Gisozi,Biryogo,Commercial,3033,2021-10-07,ACTIVE,2022-06-04,26026634,Assessor_C,,,,None,
+P383,Owner_383,NID1000383,1969-07-11,+250782237830,Huye,Kacyiru,Gikondo,Industrial,2411,2019-05-12,ACTIVE,2020-09-08,16153520,Assessor_D,,,,None,
+P384,Owner_384,NID1000384,1984-09-11,+250785056504,Muhanga,Niboye,Niboye,Residential,2338,2021-10-14,ACTIVE,2022-09-13,25870325,Assessor_A,,,,None,
+P385,Owner_385,NID1000385,1957-07-18,+250785409554,Musanze,Gikondo,Gatenga,Residential,4605,2015-05-14,ACTIVE,2016-04-07,29137181,Assessor_B,2016-07-11,Owner_168,Inheritance,None,
+P386,Owner_386,NID1000386,1979-01-15,+250787859769,Rubavu,Gitega,Gitega,Residential,5572,2014-03-25,ACTIVE,2015-07-16,41512509,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P387,Owner_387,NID1000387,1963-07-14,+250781351690,Rusizi,Gatenga,Remera,Agricultural,5917,2014-08-20,PENDING,2015-03-03,29762910,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P388,Owner_388,NID1000388,1964-11-23,+250781750769,Rwamagana,Kinamba,Kacyiru,Agricultural,713,2014-08-08,PENDING,2015-10-04,12106658,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P389,Owner_389,NID1000389,1986-06-17,+250786124781,Kayonza,Nyarugenge,Kamatamu,Commercial,7751,2021-10-05,INACTIVE,2022-02-08,20038483,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P390,Owner_390,NID1000390,1987-05-15,+250789912793,Nyarugenge,Remera,Kibagabaga,Commercial,6633,2017-06-21,ACTIVE,2018-05-05,50110376,Assessor_C,2019-07-26,Owner_047,Donation,None,
+P391,Owner_391,NID1000391,1958-05-16,+250782807567,Gasabo,Kimironko,Kimisagara,Industrial,1381,2018-04-12,ACTIVE,2019-09-22,37203491,Assessor_D,,,,None,
+P392,Owner_392,NID1000392,1971-03-27,+250783808821,Kicukiro,Gisozi,Biryogo,Residential,2317,2019-10-23,ACTIVE,2020-02-26,24918813,Assessor_A,,,,None,
+P393,Owner_393,NID1000393,1961-01-10,+250784886956,Huye,Kacyiru,Gikondo,Residential,2323,2014-11-04,ACTIVE,2015-07-08,17911661,Assessor_B,,,,None,
+P394,Owner_394,NID1000394,1965-04-01,+250788477723,Muhanga,Niboye,Niboye,Residential,3537,2016-05-16,ACTIVE,2017-04-16,41383514,Assessor_C,,,,None,
+P395,Owner_395,NID1000395,1979-11-24,+250786398703,Musanze,Gikondo,Gatenga,Agricultural,4609,2021-03-19,ACTIVE,2022-02-17,27544836,Assessor_D,2022-09-09,Owner_171,Court Order,None,
+P396,Owner_396,NID1000396,1972-05-11,+250781180317,Rubavu,Gitega,Gitega,Agricultural,868,2015-01-25,ACTIVE,2016-08-04,31451847,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P397,Owner_397,NID1000397,1990-10-23,+250789677136,Rusizi,Gatenga,Remera,Commercial,8732,2019-11-24,PENDING,2020-08-11,3745125,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P398,Owner_398,NID1000398,1989-02-09,+250789751646,Rwamagana,Kinamba,Kacyiru,Commercial,6609,2023-02-09,PENDING,2024-11-04,20134462,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P399,Owner_399,NID1000399,1995-07-16,+250781749862,Kayonza,Nyarugenge,Kamatamu,Industrial,1482,2016-05-12,INACTIVE,2017-08-22,33057917,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P400,Owner_400,NID1000400,1969-11-16,+250785199890,Nyarugenge,Remera,Kibagabaga,Residential,5620,2014-10-22,ACTIVE,2015-08-06,46735068,Assessor_A,2016-10-24,Owner_060,Sale,None,
+P401,Owner_401,NID1000401,1976-08-11,+250787190094,Gasabo,Kimironko,Kimisagara,Residential,6844,2023-11-23,ACTIVE,2024-07-19,22399954,Assessor_B,,,,None,
+P402,Owner_402,NID1000402,1968-10-23,+250786629678,Kicukiro,Gisozi,Biryogo,Residential,4818,2019-04-03,ACTIVE,2020-10-20,3237870,Assessor_C,,,,None,
+P403,Owner_403,NID1000403,1984-06-12,+250784374598,Huye,Kacyiru,Gikondo,Agricultural,776,2022-04-07,ACTIVE,2023-09-01,21008712,Assessor_D,,,,None,
+P404,Owner_404,NID1000404,1960-09-15,+250783107097,Muhanga,Niboye,Niboye,Agricultural,3958,2021-07-02,ACTIVE,2022-08-10,24390210,Assessor_A,,,,None,
+P405,Owner_405,NID1000405,1968-06-02,+250788437251,Musanze,Gikondo,Gatenga,Commercial,4631,2019-06-18,ACTIVE,2020-07-02,6190326,Assessor_B,2021-08-09,Owner_109,Inheritance,None,
+P406,Owner_406,NID1000406,1976-01-06,+250783689048,Rubavu,Gitega,Gitega,Commercial,3734,2021-02-15,ACTIVE,2022-01-27,34043287,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P407,Owner_407,NID1000407,1968-03-17,+250788205053,Rusizi,Gatenga,Remera,Industrial,5771,2022-09-14,PENDING,2023-04-13,20530750,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P408,Owner_408,NID1000408,1992-09-15,+250786734296,Rwamagana,Kinamba,Kacyiru,Residential,6975,2014-07-24,PENDING,2015-01-24,42379288,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P409,Owner_409,NID1000409,1962-10-07,+250787590431,Kayonza,Nyarugenge,Kamatamu,Residential,6731,2019-04-01,INACTIVE,2020-02-15,44659590,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P410,Owner_410,NID1000410,1990-06-21,+250787671266,Nyarugenge,Remera,Kibagabaga,Residential,5103,2023-01-22,ACTIVE,2024-08-25,32806465,Assessor_C,2025-03-17,Owner_158,Donation,None,
+P411,Owner_411,NID1000411,1965-08-13,+250789095936,Gasabo,Kimironko,Kimisagara,Agricultural,2831,2021-07-06,ACTIVE,2022-07-10,53085518,Assessor_D,,,,None,
+P412,Owner_412,NID1000412,1956-04-13,+250782129400,Kicukiro,Gisozi,Biryogo,Agricultural,6219,2021-04-10,ACTIVE,2022-05-19,27787203,Assessor_A,,,,None,
+P413,Owner_413,NID1000413,1964-01-07,+250785749210,Huye,Kacyiru,Gikondo,Commercial,1639,2015-04-02,ACTIVE,2016-09-15,8327929,Assessor_B,,,,None,
+P414,Owner_414,NID1000414,1965-01-04,+250787038407,Muhanga,Niboye,Niboye,Commercial,7886,2017-06-13,ACTIVE,2018-11-25,18344754,Assessor_C,,,,None,
+P415,Owner_415,NID1000415,1988-10-20,+250781702082,Musanze,Gikondo,Gatenga,Industrial,4342,2017-02-18,ACTIVE,2018-09-22,51975094,Assessor_D,2018-07-17,Owner_298,Court Order,None,
+P416,Owner_416,NID1000416,1985-08-20,+250785089459,Rubavu,Gitega,Gitega,Residential,5086,2016-03-24,ACTIVE,2017-06-20,37402833,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P417,Owner_417,NID1000417,1970-07-19,+250782368828,Rusizi,Gatenga,Remera,Residential,6319,2019-03-07,PENDING,2020-07-18,32590039,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P418,Owner_418,NID1000418,1971-02-19,+250785371152,Rwamagana,Kinamba,Kacyiru,Residential,6304,2016-04-19,PENDING,2017-04-23,32379168,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P419,Owner_419,NID1000419,1996-09-20,+250786721702,Kayonza,Nyarugenge,Kamatamu,Agricultural,1585,2021-01-10,INACTIVE,2022-02-08,22962476,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P420,Owner_420,NID1000420,1999-11-13,+250788967222,Nyarugenge,Remera,Kibagabaga,Agricultural,4540,2017-11-04,ACTIVE,2018-02-25,20212178,Assessor_A,2018-06-14,Owner_142,Sale,None,
+P421,Owner_421,NID1000421,1994-03-13,+250783581398,Gasabo,Kimironko,Kimisagara,Commercial,5967,2019-10-24,ACTIVE,2020-03-19,35426059,Assessor_B,,,,None,
+P422,Owner_422,NID1000422,1965-04-15,+250787365518,Kicukiro,Gisozi,Biryogo,Commercial,2494,2019-09-03,ACTIVE,2020-11-10,19563530,Assessor_C,,,,None,
+P423,Owner_423,NID1000423,1981-09-13,+250784019933,Huye,Kacyiru,Gikondo,Industrial,8466,2018-10-22,ACTIVE,2019-07-23,41305662,Assessor_D,,,,None,
+P424,Owner_424,NID1000424,1960-06-11,+250784122072,Muhanga,Niboye,Niboye,Residential,810,2017-05-02,ACTIVE,2018-04-04,21645682,Assessor_A,,,,None,
+P425,Owner_425,NID1000425,1998-01-24,+250786729579,Musanze,Gikondo,Gatenga,Residential,6509,2018-03-09,ACTIVE,2019-09-13,44682707,Assessor_B,2020-07-07,Owner_112,Inheritance,None,
+P426,Owner_426,NID1000426,1975-08-04,+250781261518,Rubavu,Gitega,Gitega,Residential,6210,2016-10-03,ACTIVE,2017-02-01,33936148,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P427,Owner_427,NID1000427,1959-11-18,+250781506383,Rusizi,Gatenga,Remera,Agricultural,1213,2023-10-26,PENDING,2024-11-02,54555189,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P428,Owner_428,NID1000428,1990-06-05,+250788119606,Rwamagana,Kinamba,Kacyiru,Agricultural,5254,2021-09-02,PENDING,2022-03-17,21548398,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P429,Owner_429,NID1000429,1981-01-12,+250787356061,Kayonza,Nyarugenge,Kamatamu,Commercial,3001,2015-03-20,INACTIVE,2016-10-07,26967903,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P430,Owner_430,NID1000430,1988-02-24,+250785498332,Nyarugenge,Remera,Kibagabaga,Commercial,3007,2020-09-11,ACTIVE,2021-02-23,19569137,Assessor_C,2022-02-13,Owner_385,Donation,None,
+P431,Owner_431,NID1000431,1968-09-27,+250781429768,Gasabo,Kimironko,Kimisagara,Industrial,366,2014-11-18,ACTIVE,2015-10-27,48256068,Assessor_D,,,,None,
+P432,Owner_432,NID1000432,1976-09-13,+250782811802,Kicukiro,Gisozi,Biryogo,Residential,2334,2023-05-07,ACTIVE,2024-09-17,45457365,Assessor_A,,,,None,
+P433,Owner_433,NID1000433,1988-01-05,+250785137704,Huye,Kacyiru,Gikondo,Residential,6694,2017-03-26,ACTIVE,2018-04-05,21095736,Assessor_B,,,,None,
+P434,Owner_434,NID1000434,1968-10-23,+250782407518,Muhanga,Niboye,Niboye,Residential,1915,2020-07-12,ACTIVE,2021-09-17,29372370,Assessor_C,,,,None,
+P435,Owner_435,NID1000435,1956-05-08,+250788667787,Musanze,Gikondo,Gatenga,Agricultural,5336,2023-02-25,ACTIVE,2024-07-26,17973640,Assessor_D,2024-03-03,Owner_357,Court Order,None,
+P436,Owner_436,NID1000436,1965-10-09,+250788938039,Rubavu,Gitega,Gitega,Agricultural,1078,2020-06-02,ACTIVE,2021-02-24,12900111,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P437,Owner_437,NID1000437,1957-04-16,+250782949896,Rusizi,Gatenga,Remera,Commercial,7309,2019-10-11,PENDING,2020-09-13,24214733,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P438,Owner_438,NID1000438,1999-09-25,+250783433816,Rwamagana,Kinamba,Kacyiru,Commercial,7916,2014-02-10,PENDING,2015-11-08,32898459,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P439,Owner_439,NID1000439,1956-03-19,+250788510263,Kayonza,Nyarugenge,Kamatamu,Industrial,8343,2015-01-13,INACTIVE,2016-10-19,50952916,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P440,Owner_440,NID1000440,1959-10-02,+250789392587,Nyarugenge,Remera,Kibagabaga,Residential,4844,2014-03-07,ACTIVE,2015-03-02,13065674,Assessor_A,2015-02-23,Owner_277,Sale,None,
+P441,Owner_441,NID1000441,1962-10-01,+250785064009,Gasabo,Kimironko,Kimisagara,Residential,4725,2019-09-07,ACTIVE,2020-10-06,20529883,Assessor_B,,,,None,
+P442,Owner_442,NID1000442,1980-01-20,+250782941734,Kicukiro,Gisozi,Biryogo,Residential,6828,2016-09-24,ACTIVE,2017-04-18,41477996,Assessor_C,,,,None,
+P443,Owner_443,NID1000443,1980-07-10,+250784632445,Huye,Kacyiru,Gikondo,Agricultural,8494,2019-05-17,ACTIVE,2020-04-12,28986725,Assessor_D,,,,None,
+P444,Owner_444,NID1000444,1965-02-03,+250783077703,Muhanga,Niboye,Niboye,Agricultural,2266,2018-08-02,ACTIVE,2019-02-24,8523375,Assessor_A,,,,None,
+P445,Owner_445,NID1000445,1957-11-24,+250789468829,Musanze,Gikondo,Gatenga,Commercial,6269,2022-01-24,ACTIVE,2023-02-22,28835095,Assessor_B,2024-04-15,Owner_430,Inheritance,None,
+P446,Owner_446,NID1000446,1959-06-01,+250784075573,Rubavu,Gitega,Gitega,Commercial,2167,2016-06-27,ACTIVE,2017-05-27,9336156,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P447,Owner_447,NID1000447,1969-03-12,+250786178919,Rusizi,Gatenga,Remera,Industrial,6624,2018-09-24,PENDING,2019-08-25,27094032,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P448,Owner_448,NID1000448,1984-02-04,+250789663519,Rwamagana,Kinamba,Kacyiru,Residential,1976,2016-06-09,PENDING,2017-05-04,36213771,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P449,Owner_449,NID1000449,1982-09-14,+250782858967,Kayonza,Nyarugenge,Kamatamu,Residential,2083,2022-01-03,INACTIVE,2023-11-14,46341081,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P450,Owner_450,NID1000450,1982-06-05,+250782491928,Nyarugenge,Remera,Kibagabaga,Residential,1341,2017-10-07,ACTIVE,2018-07-01,46281913,Assessor_C,2019-08-27,Owner_181,Donation,None,
+P451,Owner_451,NID1000451,1998-02-27,+250784894091,Gasabo,Kimironko,Kimisagara,Agricultural,4560,2017-04-25,ACTIVE,2018-02-05,30231391,Assessor_D,,,,None,
+P452,Owner_452,NID1000452,1979-10-25,+250784216000,Kicukiro,Gisozi,Biryogo,Agricultural,5788,2015-11-12,ACTIVE,2016-08-03,44042877,Assessor_A,,,,None,
+P453,Owner_453,NID1000453,1961-10-16,+250783440280,Huye,Kacyiru,Gikondo,Commercial,6588,2019-02-05,ACTIVE,2020-10-10,53672103,Assessor_B,,,,None,
+P454,Owner_454,NID1000454,1966-06-06,+250788654917,Muhanga,Niboye,Niboye,Commercial,4999,2023-02-03,ACTIVE,2024-03-16,53482659,Assessor_C,,,,None,
+P455,Owner_455,NID1000455,1999-04-14,+250789499219,Musanze,Gikondo,Gatenga,Industrial,2012,2018-10-05,ACTIVE,2019-08-18,46721992,Assessor_D,2019-04-27,Owner_124,Court Order,None,
+P456,Owner_456,NID1000456,1955-10-19,+250784357887,Rubavu,Gitega,Gitega,Residential,5990,2017-08-07,ACTIVE,2018-11-25,16137072,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P457,Owner_457,NID1000457,1979-04-25,+250789724728,Rusizi,Gatenga,Remera,Residential,6849,2016-07-08,PENDING,2017-08-04,46334914,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P458,Owner_458,NID1000458,1961-04-16,+250782891820,Rwamagana,Kinamba,Kacyiru,Residential,7592,2020-10-13,PENDING,2021-06-08,12471922,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P459,Owner_459,NID1000459,1981-06-25,+250785179068,Kayonza,Nyarugenge,Kamatamu,Agricultural,1997,2019-08-12,INACTIVE,2020-11-21,15728361,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P460,Owner_460,NID1000460,1963-10-20,+250785006932,Nyarugenge,Remera,Kibagabaga,Agricultural,3081,2022-10-03,ACTIVE,2023-06-25,22601071,Assessor_A,2024-10-23,Owner_205,Sale,None,
+P461,Owner_461,NID1000461,1986-02-26,+250789633641,Gasabo,Kimironko,Kimisagara,Commercial,2805,2023-08-16,ACTIVE,2024-01-10,40229847,Assessor_B,,,,None,
+P462,Owner_462,NID1000462,1995-05-13,+250782449336,Kicukiro,Gisozi,Biryogo,Commercial,8724,2015-10-19,ACTIVE,2016-08-06,8026086,Assessor_C,,,,None,
+P463,Owner_463,NID1000463,1988-07-17,+250785452149,Huye,Kacyiru,Gikondo,Industrial,7043,2022-06-20,ACTIVE,2023-05-17,44834016,Assessor_D,,,,None,
+P464,Owner_464,NID1000464,1970-05-26,+250785206941,Muhanga,Niboye,Niboye,Residential,1587,2021-03-01,ACTIVE,2022-07-20,28282291,Assessor_A,,,,None,
+P465,Owner_465,NID1000465,1964-04-22,+250785005359,Musanze,Gikondo,Gatenga,Residential,3462,2018-11-03,ACTIVE,2019-06-08,30748352,Assessor_B,2019-09-14,Owner_008,Inheritance,None,
+P466,Owner_466,NID1000466,1989-03-21,+250781579619,Rubavu,Gitega,Gitega,Residential,6010,2015-11-02,ACTIVE,2016-04-18,20369947,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P467,Owner_467,NID1000467,1991-06-12,+250782687033,Rusizi,Gatenga,Remera,Agricultural,6361,2017-07-17,PENDING,2018-05-02,20242527,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P468,Owner_468,NID1000468,1970-06-27,+250781149780,Rwamagana,Kinamba,Kacyiru,Agricultural,3324,2017-02-20,PENDING,2018-05-26,5149524,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P469,Owner_469,NID1000469,1955-07-06,+250786835339,Kayonza,Nyarugenge,Kamatamu,Commercial,2107,2014-07-12,INACTIVE,2015-01-04,7535605,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P470,Owner_470,NID1000470,1990-01-06,+250788369616,Nyarugenge,Remera,Kibagabaga,Commercial,5844,2020-08-13,ACTIVE,2021-01-18,43979561,Assessor_C,2022-04-13,Owner_216,Donation,None,
+P471,Owner_471,NID1000471,1983-05-18,+250784710257,Gasabo,Kimironko,Kimisagara,Industrial,8763,2019-01-11,ACTIVE,2020-07-22,27988630,Assessor_D,,,,None,
+P472,Owner_472,NID1000472,1997-09-27,+250787967490,Kicukiro,Gisozi,Biryogo,Residential,3243,2016-05-04,ACTIVE,2017-08-21,29466563,Assessor_A,,,,None,
+P473,Owner_473,NID1000473,1992-05-20,+250783831543,Huye,Kacyiru,Gikondo,Residential,1986,2015-02-11,ACTIVE,2016-07-01,5036494,Assessor_B,,,,None,
+P474,Owner_474,NID1000474,1982-11-25,+250785816722,Muhanga,Niboye,Niboye,Residential,1443,2015-09-21,ACTIVE,2016-04-17,41326954,Assessor_C,,,,None,
+P475,Owner_475,NID1000475,1955-09-01,+250785881709,Musanze,Gikondo,Gatenga,Agricultural,8195,2014-11-11,ACTIVE,2015-01-01,15213090,Assessor_D,2016-01-15,Owner_380,Court Order,None,
+P476,Owner_476,NID1000476,1975-06-16,+250787365301,Rubavu,Gitega,Gitega,Agricultural,4163,2022-05-21,ACTIVE,2023-07-25,35293865,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P477,Owner_477,NID1000477,1964-10-23,+250781503402,Rusizi,Gatenga,Remera,Commercial,7763,2014-05-11,PENDING,2015-10-05,17661020,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P478,Owner_478,NID1000478,1989-07-26,+250788349829,Rwamagana,Kinamba,Kacyiru,Commercial,5392,2023-09-22,PENDING,2024-10-13,13023055,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P479,Owner_479,NID1000479,1987-01-19,+250787656868,Kayonza,Nyarugenge,Kamatamu,Industrial,5725,2020-04-15,INACTIVE,2021-10-02,37240965,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P480,Owner_480,NID1000480,1966-08-04,+250783556612,Nyarugenge,Remera,Kibagabaga,Residential,4894,2018-02-25,ACTIVE,2019-01-06,39810715,Assessor_A,2019-08-13,Owner_357,Sale,None,
+P481,Owner_481,NID1000481,1967-01-24,+250787905181,Gasabo,Kimironko,Kimisagara,Residential,6617,2016-08-14,ACTIVE,2017-08-01,14280865,Assessor_B,,,,None,
+P482,Owner_482,NID1000482,1996-08-07,+250781638930,Kicukiro,Gisozi,Biryogo,Residential,8037,2014-09-23,ACTIVE,2015-05-02,11590528,Assessor_C,,,,None,
+P483,Owner_483,NID1000483,1965-07-10,+250785934295,Huye,Kacyiru,Gikondo,Agricultural,2433,2020-10-03,ACTIVE,2021-07-24,20630844,Assessor_D,,,,None,
+P484,Owner_484,NID1000484,1968-02-15,+250782101679,Muhanga,Niboye,Niboye,Agricultural,4440,2016-08-13,ACTIVE,2017-01-21,46682212,Assessor_A,,,,None,
+P485,Owner_485,NID1000485,1972-04-05,+250788386396,Musanze,Gikondo,Gatenga,Commercial,4822,2015-06-02,ACTIVE,2016-08-14,53895962,Assessor_B,2016-11-13,Owner_342,Inheritance,None,
+P486,Owner_486,NID1000486,1995-07-06,+250788565467,Rubavu,Gitega,Gitega,Commercial,4077,2019-03-20,ACTIVE,2020-11-18,49512060,Assessor_C,,,,OPEN,Boundary dispute with neighbor
+P487,Owner_487,NID1000487,1959-05-15,+250786940467,Rusizi,Gatenga,Remera,Industrial,5715,2017-01-24,PENDING,2018-01-11,7805114,Assessor_D,,,,OPEN,Boundary dispute with neighbor
+P488,Owner_488,NID1000488,1983-08-03,+250783445023,Rwamagana,Kinamba,Kacyiru,Residential,6071,2016-03-01,PENDING,2017-11-10,51039488,Assessor_A,,,,RESOLVED,Boundary dispute with neighbor
+P489,Owner_489,NID1000489,1960-04-18,+250787848294,Kayonza,Nyarugenge,Kamatamu,Residential,8172,2023-03-12,INACTIVE,2024-04-26,22750386,Assessor_B,,,,RESOLVED,Boundary dispute with neighbor
+P490,Owner_490,NID1000490,1965-01-09,+250788860017,Nyarugenge,Remera,Kibagabaga,Residential,8864,2016-04-05,ACTIVE,2017-06-02,36234636,Assessor_C,2017-07-07,Owner_019,Donation,None,
+P491,Owner_491,NID1000491,1975-05-07,+250789706976,Gasabo,Kimironko,Kimisagara,Agricultural,4058,2014-08-02,ACTIVE,2015-02-20,20389193,Assessor_D,,,,None,
+P492,Owner_492,NID1000492,1996-01-09,+250782357829,Kicukiro,Gisozi,Biryogo,Agricultural,1459,2022-04-13,ACTIVE,2023-08-01,49077310,Assessor_A,,,,None,
+P493,Owner_493,NID1000493,1985-11-04,+250783642442,Huye,Kacyiru,Gikondo,Commercial,6263,2019-01-18,ACTIVE,2020-11-20,50205554,Assessor_B,,,,None,
+P494,Owner_494,NID1000494,1985-06-21,+250785281960,Muhanga,Niboye,Niboye,Commercial,1806,2018-07-13,ACTIVE,2019-10-16,24290712,Assessor_C,,,,None,
+P495,Owner_495,NID1000495,1994-02-12,+250781076087,Musanze,Gikondo,Gatenga,Industrial,8509,2017-06-25,ACTIVE,2018-10-13,49772395,Assessor_D,2018-11-24,Owner_028,Court Order,None,
+P496,Owner_496,NID1000496,1966-04-26,+250786893786,Rubavu,Gitega,Gitega,Residential,1951,2017-01-02,ACTIVE,2018-09-22,31596732,Assessor_A,,,,OPEN,Boundary dispute with neighbor
+P497,Owner_497,NID1000497,1987-07-09,+250788208968,Rusizi,Gatenga,Remera,Residential,3122,2023-11-17,PENDING,2024-03-06,46509599,Assessor_B,,,,OPEN,Boundary dispute with neighbor
+P498,Owner_498,NID1000498,1967-11-08,+250782509004,Rwamagana,Kinamba,Kacyiru,Residential,3804,2021-02-04,PENDING,2022-06-21,34545532,Assessor_C,,,,RESOLVED,Boundary dispute with neighbor
+P499,Owner_499,NID1000499,1991-10-04,+250787332596,Kayonza,Nyarugenge,Kamatamu,Agricultural,875,2014-03-19,INACTIVE,2015-06-05,51866396,Assessor_D,,,,RESOLVED,Boundary dispute with neighbor
+P500,Owner_500,NID1000500,1976-06-13,+250787797544,Nyarugenge,Remera,Kibagabaga,Agricultural,1797,2014-03-23,ACTIVE,2015-02-26,28816834,Assessor_A,2015-05-19,Owner_326,Sale,None,
