@@ -49,7 +49,7 @@ Land registration in Rwanda still relies on paper records and disconnected digit
 **Published diagram:** [Open in draw.io viewer](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Land_Registration_Transfer_Process.drawio)  
 **Local file:** `docs/business_process/business_process_diagram.pdf`
 
-![Business Process Diagram](docs/business_process/business_process_diagram.pdf)
+![Business Process Diagram](docs/business_process/business_process_diagram.png)
 
 ---
 
@@ -57,8 +57,6 @@ Land registration in Rwanda still relies on paper records and disconnected digit
 
 **Data dictionary:** [docs/design/data_dictionary.md](docs/design/data_dictionary.md)  
 **Normalization steps:** [docs/design/normalization.md](docs/design/normalization.md)
-
-![ERD](docs/design/erd.png)
 
 ![ERD](docs/design/erd.png)
 
